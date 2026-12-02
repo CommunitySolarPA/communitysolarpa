@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
 
 // Update this date every time the status on this page is re-checked.
-const lastReviewed = 'November 9, 2026';
+const lastReviewed = 'December 2, 2026';
 
 // Structured data for the two bills this page tracks.
 const pa = { '@type': 'State', name: 'Pennsylvania', sameAs: 'https://en.wikipedia.org/wiki/Pennsylvania' };
@@ -36,7 +36,7 @@ const bills = [
 ---
 <Base
   title="Where Pennsylvania Stands on Community Solar (HB 504)"
-  description="Where Pennsylvania's community solar bill (HB 504) stands after the House vote, the Nov 30, 2026 deadline and the new Senate majority, and what the bill does."
+  description="Pennsylvania's community solar bill, HB 504, passed the House but died in the Senate on Nov 30, 2026. What comes next in 2027, and what the bill would have done."
   about={{ '@id': 'https://communitysolarpa.org/pennsylvania/#hb504' }}
   schema={bills}
 >
@@ -44,16 +44,16 @@ const bills = [
     <div class="wrap prose">
       <div class="eyebrow">Policy tracker</div>
       <h1>Where Pennsylvania stands on community solar</h1>
-      <p><span class="status">Passed the House · Stalled in the Senate · Expires Nov 30, 2026</span></p>
+      <p><span class="status">Passed the House · Died in the Senate · Expired Nov 30, 2026</span></p>
       <p class="updated">Last reviewed: {lastReviewed}</p>
 
       <div class="callout">
         <strong>The short version</strong>
         <ul>
           <li>Pennsylvania has no community solar program today.</li>
-          <li>The bill to create one, HB 504 (the Community Energy Act), passed the State House 114 to 89 in May 2025. The State Senate has not voted on it or its Senate twin, SB 504.</li>
-          <li>The 2025-2026 legislative session ends <strong>November 30, 2026</strong>. Bills that haven't become law by then expire and have to be introduced again.</li>
-          <li>The November 2026 election changed control of the State Senate. A new session starts <strong>January 5, 2027</strong>, and supporters expect to bring the bill back then.</li>
+          <li>The bill to create one, HB 504 (the Community Energy Act), passed the State House 114 to 89 in May 2025. The State Senate never voted on it or its Senate twin, SB 504.</li>
+          <li>Both bills <strong>died on November 30, 2026</strong>, when the 2025-2026 legislative session ended. Community solar now needs a new bill, which has to start the process over.</li>
+          <li>The November 2026 election changed control of the State Senate. A new session starts <strong>January 5, 2027</strong>, and supporters have said they'll push for a new bill then.</li>
         </ul>
       </div>
 
@@ -66,18 +66,18 @@ const bills = [
         May 6, and passed on May 7, 2025 by a vote of 114 to 89.
       </p>
 
-      <h3>In the State Senate: no action since May 2025</h3>
+      <h3>In the State Senate: never voted</h3>
       <p>
         The Senate sent HB 504 to its Consumer Protection and Professional Licensure Committee on May 22, 2025. The
-        Senate's own version, SB 504 from Sen. Judy Schwank, went to the same committee on May 12, 2025. As of
-        {lastReviewed}, the official record shows no committee vote or other action on either bill since then.
+        Senate's own version, SB 504 from Sen. Judy Schwank, went to the same committee on May 12, 2025. The
+        official record shows no committee vote or other action on either bill after that.
       </p>
 
-      <h3>The deadline: November 30, 2026</h3>
+      <h3>November 30, 2026: the bill died</h3>
       <p>
-        Pennsylvania's legislature works in two-year sessions. When the 2025-2026 session ends on November 30, 2026,
-        any bill that hasn't passed both chambers and been signed by the Governor expires. To keep going, community
-        solar would need a new bill, with a new number, in the 2027-2028 session. That new bill would start the
+        Pennsylvania's legislature works in two-year sessions. When the 2025-2026 session ended on November 30, 2026,
+        HB 504 and SB 504 expired, because neither had passed both chambers and been signed by the Governor. To keep
+        going, community solar needs a new bill, with a new number, in the 2027-2028 session. That new bill starts the
         process over: committee review and votes in both the House and the Senate, then the Governor's signature.
       </p>
 
@@ -101,8 +101,7 @@ const bills = [
 
       <h3>What to watch next</h3>
       <ol>
-        <li><strong>November 30, 2026:</strong> the current session ends. Unless the Senate acts before then, HB 504 and SB 504 expire.</li>
-        <li><strong>January 5, 2027:</strong> the new session begins and newly elected members are sworn in. Watch for a community solar bill to be reintroduced, and for its new bill number.</li>
+        <li><strong>January 5, 2027:</strong> the new session begins and newly elected members are sworn in. Watch for a new community solar bill to be introduced, and for its bill number.</li>
         <li><strong>Committee assignments:</strong> which Senate committee gets the new bill, and whether it gets a hearing and a vote.</li>
         <li><strong>If it becomes law:</strong> under the House-passed bill, the law would take effect 60 days after signing. The Pennsylvania Public Utility Commission would then have 180 days to set the bill credit and issue temporary rules, and 365 days for permanent rules. Projects would still need to be approved and built before anyone could subscribe.</li>
       </ol>
@@ -115,12 +114,12 @@ const bills = [
         <li><strong>May 12, 2025:</strong> SB 504 (Sen. Judy Schwank) referred to the Senate Consumer Protection and Professional Licensure Committee.</li>
         <li><strong>May 22, 2025:</strong> HB 504 referred to the same Senate committee. No further action recorded.</li>
         <li><strong>November 3, 2026:</strong> Democrats win a Senate majority.</li>
-        <li class="pending"><strong>November 30, 2026:</strong> the 2025-2026 session ends.</li>
+        <li><strong>November 30, 2026:</strong> the 2025-2026 session ends with no Senate vote. HB 504 and SB 504 die.</li>
         <li class="pending"><strong>January 5, 2027:</strong> the 2027-2028 session begins.</li>
       </ul>
 
-      <h2>What the bill would do</h2>
-      <p>Here's what HB 504, the Community Energy Act, says as passed by the State House (printer's number 1628). A new bill in 2027 could be different.</p>
+      <h2>What the bill would have done</h2>
+      <p>Here's what HB 504, the Community Energy Act, said as passed by the State House (printer's number 1628). A new bill in 2027 could be different.</p>
 
       <h3>Who could build projects</h3>
       <p>
@@ -184,7 +183,7 @@ const bills = [
       <ul>
         <li><a href="https://www.palegis.us/find-my-legislator" rel="noopener">Find your state senator and representative</a> and tell them where you stand on community solar.</li>
         <li><a href="/zip-lookup">Check your ZIP code</a> to see your utility and what a subscription would mean for you.</li>
-        <li><a href="#notify">Join the update list</a>. We email only when something meaningful changes, like the bill being reintroduced.</li>
+        <li><a href="#notify">Join the update list</a>. We email only when something meaningful changes, like a new bill being introduced.</li>
       </ul>
 
       <h2>Sources</h2>

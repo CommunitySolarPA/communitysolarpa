@@ -91,7 +91,7 @@ const faqs = [
   },
   {
     q: `Can I sign up today?`,
-    a: `Not yet. Pennsylvania has no community solar program until the State Senate passes the bill and the Governor signs it. Join our list and we'll email you when that changes.`,
+    a: `Not yet. Pennsylvania has no community solar program. The bill to create one, HB 504, died in the State Senate when the 2025-2026 session ended, so a new bill would have to pass both chambers and be signed by the Governor. Join our list and we'll email you when that changes.`,
   },
 ];
 
@@ -146,7 +146,7 @@ const jsonLd = {
         <div class="card">
           <div class="label">Community solar today</div>
           <div class="big small">Not available yet</div>
-          <div class="sub"><a href="/pennsylvania">HB 504 is pending in the State Senate</a></div>
+          <div class="sub"><a href="/pennsylvania">HB 504 died in the State Senate in 2026</a></div>
         </div>
       </div>
     </div>
@@ -210,8 +210,8 @@ const jsonLd = {
       {c.senators && c.senators.length > 0 ? (
         <>
           <p>
-            HB 504 passed the State House in May 2025 and is waiting in the State Senate. The current session ends
-            November 30, 2026. {words[c.senators.length] ?? c.senators.length} Senate districts include parts of {county}:
+            HB 504 passed the State House in May 2025 but died in the State Senate when the session ended on
+            November 30, 2026. A new bill will need Senate votes in 2027. {words[c.senators.length] ?? c.senators.length} Senate districts include parts of {county}:
           </p>
           <ul class="senators">
             {c.senators.map((s) => (
@@ -224,9 +224,9 @@ const jsonLd = {
         </>
       ) : (
         <p>
-          HB 504 passed the State House in May 2025 and is waiting in the State Senate. Half of the Senate's seats were
-          on the ballot in November 2026, and new terms begin December 1, so we'll list {county}'s senators here once
-          the new Senate is seated.
+          HB 504 passed the State House in May 2025 but died in the State Senate when the session ended on
+          November 30, 2026. A new bill will need Senate votes in 2027, and new Senate terms began December 1. Use the
+          link below to find the senator for your address.
         </p>
       )}
       <p>
