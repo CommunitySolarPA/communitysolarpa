@@ -91,7 +91,7 @@ const faqs = [
   },
   {
     q: `Can I sign up today?`,
-    a: `Not yet. Pennsylvania has no community solar program. The bill to create one, HB 504, died in the State Senate when the 2025-2026 session ended, so a new bill would have to pass both chambers and be signed by the Governor. Join our list and we'll email you when that changes.`,
+    a: `Not yet. Pennsylvania has no community solar program. The bill to create one, HB 504, did not pass the State Senate before the 2025-2026 session ended, so a new bill would have to pass both chambers and be signed by the Governor. Join our list and we'll email you when that changes.`,
   },
 ];
 
@@ -146,7 +146,7 @@ const jsonLd = {
         <div class="card">
           <div class="label">Community solar today</div>
           <div class="big small">Not available yet</div>
-          <div class="sub"><a href="/pennsylvania">HB 504 died in the State Senate in 2026</a></div>
+          <div class="sub"><a href="/pennsylvania">HB 504 did not pass in 2026</a></div>
         </div>
       </div>
     </div>
@@ -210,7 +210,7 @@ const jsonLd = {
       {c.senators && c.senators.length > 0 ? (
         <>
           <p>
-            HB 504 passed the State House in May 2025 but died in the State Senate when the session ended on
+            HB 504 passed the State House in May 2025 but did not pass the State Senate before the session ended on
             November 30, 2026. A new bill will need Senate votes in 2027. {words[c.senators.length] ?? c.senators.length} Senate districts include parts of {county}:
           </p>
           <ul class="senators">
@@ -224,7 +224,7 @@ const jsonLd = {
         </>
       ) : (
         <p>
-          HB 504 passed the State House in May 2025 but died in the State Senate when the session ended on
+          HB 504 passed the State House in May 2025 but did not pass the State Senate before the session ended on
           November 30, 2026. A new bill will need Senate votes in 2027, and new Senate terms began December 1. Use the
           link below to find the senator for your address.
         </p>
