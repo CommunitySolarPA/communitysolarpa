@@ -26,6 +26,9 @@ interface CountyInput {
   name: string; // as used in pa-zips.json and county-acs.json, e.g. 'Lancaster'
   farmFaq?: boolean; // ask about farmland in the FAQ instead of where projects go
   localNote?: { heading: string; body: string[]; source?: Link };
+  h1?: string; // overrides "Community solar in <Name> County"
+  lede?: string; // overrides the generated opening sentence
+  extraSections?: { heading: string; html: string[]; sources?: Link[] }[]; // trusted HTML, written here
   senators?: Senator[]; // leave empty until the 2027-2028 Senate is seated (Dec 1, 2026)
   sources?: Link[];
 }
@@ -55,6 +58,30 @@ const input: CountyInput[] = [
   {
     slug: 'philadelphia',
     name: 'Philadelphia',
+    h1: 'Community solar in Philadelphia',
+    lede: 'Philadelphia is a city and a county with the same borders, home to about {population} people in {households} households, and almost all of it gets its power from PECO.',
+    extraSections: [
+      {
+        heading: 'What Philadelphians can do now',
+        html: [
+          'There is no way to subscribe to community solar in Philadelphia today, because Pennsylvania has no program. If you own a home with a usable roof, the city has local help: the Philadelphia Energy Authority started <a href="https://philaenergy.org/category/solarize-philly/" rel="noopener">Solarize Philly</a> in 2017 to guide homeowners and businesses through rooftop solar, and in 2025 it launched Solarize Greater Philadelphia with its green bank, the Philadelphia Green Capital Corp.',
+          'Nonprofits, congregations and businesses can get help through Solarize Greater Philadelphia too (see our <a href="/solar-for-nonprofits/">guide to solar for nonprofits, churches and schools</a>). If you rent, the most useful steps today are to know your <a href="/utilities/peco/">PECO price to compare</a>, so you can judge any offer you get, and to join our list so you hear when a program opens.',
+        ],
+      },
+      {
+        heading: 'Community solar has been tried here before',
+        html: [
+          '<strong>The Navy Yard.</strong> In 2017, PIDC started building a community-shared solar project at the Navy Yard: 1,295 panels (440 kilowatts) on a warehouse roof, with tenant businesses subscribing to a share of the output. It works because the Navy Yard distributes power on its own grid. Households on PECO\'s grid can\'t do the same under state law.',
+          '<strong>Hunting Park.</strong> One Hope Community Church has a 27-kilowatt rooftop array owned by a neighborhood nonprofit. Because Pennsylvania doesn\'t allow community solar, it shares the benefit another way: $600 yearly grants to low-income neighbors, chosen by lottery.',
+          'Both projects show the demand is here. A state law is what would let any Philadelphia household, renter or owner, subscribe and see the credit on their PECO bill.',
+        ],
+        sources: [
+          { label: 'Navy Yard: Community Solar Coming to the Navy Yard (2017)', url: 'https://navyyard.org/blog/community-solar/' },
+          { label: 'WHYY: One Hope Community Church solar in Hunting Park', url: 'https://whyy.org/articles/hunting-park-solar-one-hope-community-church/' },
+          { label: 'Philadelphia Energy Authority: Solarize Philly', url: 'https://philaenergy.org/category/solarize-philly/' },
+        ],
+      },
+    ],
     localNote: {
       heading: 'A city of renters and rowhomes',
       body: [
