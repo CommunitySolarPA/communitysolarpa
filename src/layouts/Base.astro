@@ -133,6 +133,22 @@ const nav = [
       </div>
     </header>
     <main id="main">
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <div class="wrap">
+            <ol>
+              <li><a href="/">Home</a></li>
+              {breadcrumbs.map((c, i) => (
+                <li>
+                  {i === breadcrumbs.length - 1
+                    ? <span aria-current="page">{c.name}</span>
+                    : <a href={c.href}>{c.name}</a>}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </nav>
+      )}
       <slot />
     </main>
     <footer class="site-footer">
