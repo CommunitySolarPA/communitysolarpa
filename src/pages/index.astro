@@ -22,7 +22,7 @@ const biggest = [...counties].sort((a, b) => b.population - a.population).slice(
       <p>
         <a class="btn" href="#notify">Get notified</a>
         &nbsp;
-        <a class="btn secondary" href="/what-is-community-solar">How it works</a>
+        <a class="btn secondary" href="/what-is-community-solar/">How it works</a>
       </p>
     </div>
   </div>
@@ -55,12 +55,12 @@ const biggest = [...counties].sort((a, b) => b.population - a.population).slice(
       <div class="card zip-cta">
         <h2 style="margin-top:0">What would community solar mean where you live?</h2>
         <p>Enter your ZIP code to find your electric utility and its price to compare.</p>
-        <form action="/zip-lookup" method="get" class="zip-mini">
+        <form action="/zip-lookup/" method="get" class="zip-mini">
           <label for="home-zip" style="position:absolute;left:-9999px">ZIP code</label>
           <input id="home-zip" name="zip" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" placeholder="ZIP code" required />
           <button class="btn" type="submit">Look it up</button>
         </form>
-        <p style="margin:12px 0 0;font-size:.95rem">Or browse <a href="/utilities">utility guides</a> for PECO, PPL, Duquesne Light, Met-Ed, Penelec, Penn Power, and West Penn Power.</p>
+        <p style="margin:12px 0 0;font-size:.95rem">Or browse <a href="/utilities/">utility guides</a> for PECO, PPL, Duquesne Light, Met-Ed, Penelec, Penn Power, and West Penn Power.</p>
       </div>
     </div>
   </section>
@@ -68,10 +68,10 @@ const biggest = [...counties].sort((a, b) => b.population - a.population).slice(
   <section>
     <div class="wrap">
       <h2 style="margin-top:0">Find your county</h2>
-      <p>Every Pennsylvania county has its own guide: which utility serves it, how many neighbors rent, every ZIP code, and what stands out locally.</p>
+      <p>Every Pennsylvania county has its own guide: which utility serves it, how many neighbors rent, every ZIP code, and what stands out locally. Live in the city? Start with <a href="/counties/philadelphia/">community solar in Philadelphia</a>.</p>
       <ul class="county-chips">
-        {biggest.map((c) => <li><a href={`/counties/${c.slug}`}>{c.name} County</a></li>)}
-        <li><a class="all" href="/counties">All 67 counties →</a></li>
+        {biggest.map((c) => <li><a href={`/counties/${c.slug}/`}>{c.name === 'Philadelphia' ? 'Philadelphia' : `${c.name} County`}</a></li>)}
+        <li><a class="all" href="/counties/">All 67 counties →</a></li>
       </ul>
     </div>
   </section>
@@ -82,7 +82,7 @@ const biggest = [...counties].sort((a, b) => b.population - a.population).slice(
         <span class="status">Did not pass in 2026</span>
         <p style="margin:.6em 0 0">
           Pennsylvania's community solar bill (HB 504) passed the State House in May 2025 but
-          did not pass the State Senate before the session ended November 30, 2026. A new bill would have to start over in 2027. <a href="/pennsylvania">See where it stands →</a>
+          did not pass the State Senate before the session ended November 30, 2026. A new bill would have to start over in 2027. <a href="/pennsylvania/">See where it stands →</a>
         </p>
       </div>
     </div>
