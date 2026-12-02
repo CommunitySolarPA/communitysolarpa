@@ -100,7 +100,7 @@ const utilData = Object.fromEntries([
         if (estimated) html += '<p class="note">This ZIP code is mostly P.O. boxes, so we estimated from the county. Your bill will confirm it.</p>';
       }
       if (county) html += '<p><a href="' + countyUrl + '">See the ' + esc(county) + ' County community solar guide →</a></p>';
-      html += '<div class="next"><p><strong>Community solar isn’t available in Pennsylvania yet.</strong> The bill to create it, HB 504, <a href="/pennsylvania">died in the State Senate</a> when the 2025-2026 session ended, so a new bill has to start over in 2027. Two ways to help:</p>' +
+      html += '<div class="next"><p><strong>Community solar isn’t available in Pennsylvania yet.</strong> The bill to create it, HB 504, <a href="/pennsylvania">did not pass the State Senate</a> before the 2025-2026 session ended, so a new bill has to start over in 2027. Two ways to help:</p>' +
         '<p><a class="btn" href="#notify">Get notified for ' + esc(zip) + '</a> &nbsp; <a class="btn secondary" href="https://www.palegis.us/find-my-legislator" rel="noopener" target="_blank">Find your state senator</a></p></div>';
       html += '</div>';
       out.innerHTML = html;

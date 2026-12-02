@@ -78,7 +78,7 @@ let llms = `# CommunitySolarPA
 
 Key facts:
 - Community solar lets households subscribe to a share of a local solar project and receive credits on their electric bill, with no panels on their own roof. Renters and apartment residents can take part.
-- Pennsylvania HB 504 passed the State House in May 2025 but died in the State Senate when the 2025-2026 session ended on November 30, 2026. A new bill would have to start over in 2027. Program details on this site describe the bill as passed by the House; a new bill could differ.
+- Pennsylvania HB 504 passed the State House in May 2025 but did not pass the State Senate before the 2025-2026 session ended on November 30, 2026. A new bill would have to start over in 2027. Program details on this site describe the bill as passed by the House; a new bill could differ.
 - Utility pages cover PECO, PPL, Duquesne Light, Met-Ed, Penelec, Penn Power and West Penn Power. Savings figures on the site are illustrative, not guaranteed.
 - Contact: hello@communitysolarpa.org. Full text of every page: ${SITE}/llms-full.txt
 `;
