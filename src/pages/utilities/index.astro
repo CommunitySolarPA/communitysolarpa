@@ -8,7 +8,7 @@ const rows = utilities.map((u) => ({ ...u, counties: countiesFor(u.code).main })
   title="Pennsylvania electric utilities and community solar"
   description="Community solar guides for PECO, PPL, Duquesne Light, Met-Ed, Penelec, Penn Power and West Penn Power customers: prices to compare and service areas."
 
-  breadcrumbs={[{ name: 'Utility guides', href: '/utilities' }]}
+  breadcrumbs={[{ name: 'Utility guides', href: '/utilities/' }]}
 >
   <div class="hero">
     <div class="wrap">
@@ -18,7 +18,7 @@ const rows = utilities.map((u) => ({ ...u, counties: countiesFor(u.code).main })
         In Pennsylvania, community solar runs through your electric utility. Your utility decides
         which projects you could join and is where your bill credits would show up. Find yours below.
       </p>
-      <p><a class="btn" href="/zip-lookup">Find my utility by ZIP code</a></p>
+      <p><a class="btn" href="/zip-lookup/">Find my utility by ZIP code</a></p>
     </div>
   </div>
 
@@ -32,7 +32,7 @@ const rows = utilities.map((u) => ({ ...u, counties: countiesFor(u.code).main })
           <tbody>
             {rows.map((u) => (
               <tr>
-                <td><a href={`/utilities/${u.slug}`}><strong>{u.name}</strong></a><br /><span class="muted">{u.parent}</span></td>
+                <td><a href={`/utilities/${u.slug}/`}><strong>{u.name}</strong></a><br /><span class="muted">{u.parent}</span></td>
                 <td>{u.counties.join(', ')}</td>
                 <td class="num">{u.ptc.toFixed(2)}¢</td>
               </tr>

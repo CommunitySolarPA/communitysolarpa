@@ -30,7 +30,9 @@ const pageTitle =
     : city
       ? `Community Solar in ${city.replace(' and ', ', ')} & ${county}, PA`
       : `Community Solar in ${county}, PA`;
-const pageDescription = `Community solar in ${c.name === 'Philadelphia' ? 'Philadelphia' : county}${city ? ` (${city})` : ''}, PA: your utility and price to compare, ZIP codes, local housing facts, and where the state bill stands.`;
+const pageDescription = c.name === 'Philadelphia'
+  ? 'Community solar in Philadelphia: why you can\'t sign up yet, what to do now, past local projects, PECO\'s price to compare, and every ZIP code.'
+  : `Community solar in ${c.name === 'Philadelphia' ? 'Philadelphia' : county}${city ? ` (${city})` : ''}, PA: your utility and price to compare, ZIP codes, local housing facts, and where the state bill stands.`;
 const fmt = (n: number) => n.toLocaleString('en-US');
 const round = (n: number, to: number) => Math.round(n / to) * to;
 const smallNames: Record<string, string> = Object.fromEntries(smallUtilities.map((s) => [s.code, s.name]));
@@ -87,7 +89,7 @@ const faqs = [
   },
   {
     q: `Would it cost anything to join?`,
-    a: `Under HB 504 as passed by the State House, subscriptions couldn't include upfront or sign-on fees, credit checks, or cancellation fees, and the subscription has to cost less than the credit it earns. See more <a href="/what-is-community-solar#faq">common questions</a>.`,
+    a: `Under HB 504 as passed by the State House, subscriptions couldn't include upfront or sign-on fees, credit checks, or cancellation fees, and the subscription has to cost less than the credit it earns. See more <a href="/what-is-community-solar/#faq">common questions</a>.`,
   },
   {
     q: `Can I sign up today?`,
@@ -113,19 +115,24 @@ const jsonLd = {
   title={pageTitle}
   description={pageDescription}
 
-  breadcrumbs={[{ name: 'County guides', href: '/counties' }, { name: county, href: `/counties/${c.slug}` }]}
+  breadcrumbs={[{ name: 'County guides', href: '/counties/' }, { name: county, href: `/counties/${c.slug}/` }]}
   about={aboutCounty}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <div class="hero">
     <div class="wrap">
-      <div class="eyebrow"><a href="/counties">County guides</a> · {county}</div>
-      <h1>Community solar in {county}</h1>
+      <div class="eyebrow"><a href="/counties/">County guides</a> · {county}</div>
+      <h1>{c.h1 ?? `Community solar in ${county}`}</h1>
       <p class="lede">
-        {county}{city ? `, which includes ${city},` : ''} is home to about {fmt(round(c.population, 1000))} people in {fmt(round(c.households, 1000))} households.
+        {c.lede ? (
+          <>{c.lede.replace('{population}', fmt(round(c.population, 1000))).replace('{households}', fmt(round(c.households, 1000)))}
+          {' '}Pennsylvania doesn't have a community solar program yet. If the state's bill becomes law, Philadelphians would subscribe through PECO.</>
+        ) : (
+          <>{county}{city ? `, which includes ${city},` : ''} is home to about {fmt(round(c.population, 1000))} people in {fmt(round(c.households, 1000))} households.
         Pennsylvania doesn't have a community solar program yet. If the state's bill becomes law, households
-        here would subscribe through their electric utility, which for most of the county is {main.name}.
+        here would subscribe through their electric utility, which for most of the county is {main.name}.</>
+        )}
       </p>
     </div>
   </div>
@@ -136,7 +143,7 @@ const jsonLd = {
         <div class="card">
           <div class="label">Main utility</div>
           <div class="big small">{main.name}</div>
-          <div class="sub">Price to compare {main.ptc.toFixed(2)}¢ per kWh ({ptcAsOf}). <a href={`/utilities/${main.slug}`}>{main.name} guide</a></div>
+          <div class="sub">Price to compare {main.ptc.toFixed(2)}¢ per kWh ({ptcAsOf}). <a href={`/utilities/${main.slug}/`}>{main.name} guide</a></div>
         </div>
         <div class="card">
           <div class="label">Households that rent</div>
@@ -146,7 +153,7 @@ const jsonLd = {
         <div class="card">
           <div class="label">Community solar today</div>
           <div class="big small">Not available yet</div>
-          <div class="sub"><a href="/pennsylvania">HB 504 did not pass in 2026</a></div>
+          <div class="sub"><a href="/pennsylvania/">HB 504 did not pass in 2026</a></div>
         </div>
       </div>
     </div>
@@ -162,19 +169,19 @@ const jsonLd = {
       <ul class="utils">
         {utilList.map(({ u, n }) => (
           <li>
-            <a href={`/utilities/${u.slug}`}><strong>{u.name}</strong></a>: listed for {n} of {rows.length} ZIP codes.
+            <a href={`/utilities/${u.slug}/`}><strong>{u.name}</strong></a>: listed for {n} of {rows.length} ZIP codes.
             Price to compare {u.ptc.toFixed(2)}¢ per kWh.
           </li>
         ))}
         {[...smallCounts.entries()].map(([k, n]) => (
           <li>
-            <a href="/utilities#other"><strong>{smallNames[k]}</strong></a>: listed for {n} of {rows.length} ZIP codes.
+            <a href="/utilities/#other"><strong>{smallNames[k]}</strong></a>: listed for {n} of {rows.length} ZIP codes.
             A smaller regulated utility whose customers would likely be covered too.
           </li>
         ))}
         {coopCount > 0 && (
           <li>
-            <a href="/utilities#other"><strong>Rural electric co-op</strong></a>: listed for {coopCount} of {rows.length} ZIP codes.
+            <a href="/utilities/#other"><strong>Rural electric co-op</strong></a>: listed for {coopCount} of {rows.length} ZIP codes.
             The bill as written likely would not apply to co-op members.
           </li>
         )}
@@ -205,6 +212,22 @@ const jsonLd = {
 
       {c.localNote && <h2>{c.localNote.heading}</h2>}
       {c.localNote && c.localNote.body.map((p) => <p>{p}</p>)}
+
+      {c.extraSections?.map((sec) => (
+        <>
+          <h2>{sec.heading}</h2>
+          {sec.html.map((p) => <p set:html={p} />)}
+          {sec.sources && (
+            <p class="note">Sources: {sec.sources.map((l, i) => <>{i > 0 && ' · '}<a href={l.url} rel="noopener">{l.label}</a></>)}</p>
+          )}
+        </>
+      ))}
+
+      <div class="callout land">
+        <strong>Own land in {c.name === 'Philadelphia' ? 'Philadelphia' : county}, or saw a solar farm notice?</strong>
+        Read how <a href="/solar-farms-and-your-land/">solar farm zoning, public notices and land leases</a> work in Pennsylvania.
+        Got a "free solar" pitch? Check the <a href="/solar-offers-red-flags/">red flags</a> first.
+      </div>
 
       <h2>Your state senators</h2>
       {c.senators && c.senators.length > 0 ? (
@@ -241,7 +264,7 @@ const jsonLd = {
       <ul class="zips">
         {rows.map((r) => (
           <li>
-            <a href={`/zip-lookup?zip=${r.zip}`}>{r.zip}</a> <span class="town">{r.town}</span>
+            <a href={`/zip-lookup/?zip=${r.zip}`}>{r.zip}</a> <span class="town">{r.town}</span>
             <span class="u">{r.utils.join(', ')}{r.estimated && ' (est.)'}</span>
           </li>
         ))}

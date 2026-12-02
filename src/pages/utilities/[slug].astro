@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: `Would it cost anything to join?`,
-    a: `Under HB 504 as passed by the State House, subscriptions couldn't include upfront or sign-on fees, credit checks, or cancellation fees, and the subscription has to cost less than the credit it earns. See more <a href="/what-is-community-solar#faq">common questions</a>.`,
+    a: `Under HB 504 as passed by the State House, subscriptions couldn't include upfront or sign-on fees, credit checks, or cancellation fees, and the subscription has to cost less than the credit it earns. See more <a href="/what-is-community-solar/#faq">common questions</a>.`,
   },
   {
     q: `Can I sign up today?`,
@@ -63,14 +63,14 @@ const jsonLd = {
   title={`Community solar for ${u.name} customers`}
   description={`How community solar would work for ${u.name} customers in Pennsylvania: price to compare, counties served, bill credits, and the state bill.`}
 
-  breadcrumbs={[{ name: 'Utility guides', href: '/utilities' }, { name: u.name, href: `/utilities/${u.slug}` }]}
+  breadcrumbs={[{ name: 'Utility guides', href: '/utilities/' }, { name: u.name, href: `/utilities/${u.slug}/` }]}
   about={aboutUtility}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <div class="hero">
     <div class="wrap">
-      <div class="eyebrow"><a href="/utilities">Utility guides</a> · {u.name}</div>
+      <div class="eyebrow"><a href="/utilities/">Utility guides</a> · {u.name}</div>
       <h1>Community solar for {u.name} customers</h1>
       <p class="lede">
         {u.fullName} delivers electricity to {u.region}. Here's what Pennsylvania's community solar
@@ -95,7 +95,7 @@ const jsonLd = {
         <div class="card">
           <div class="label">Community solar today</div>
           <div class="big small">Not available yet</div>
-          <div class="sub"><a href="/pennsylvania">HB 504 did not pass in 2026</a></div>
+          <div class="sub"><a href="/pennsylvania/">HB 504 did not pass in 2026</a></div>
         </div>
       </div>
     </div>
@@ -105,15 +105,15 @@ const jsonLd = {
     <div class="wrap prose">
       <h2 style="margin-top:0">Where {u.name} provides power</h2>
       {main.length > 0 && (
-        <p><strong>Most or all of:</strong> {main.map((n, i) => <>{i > 0 && ', '}<a href={`/counties/${countySlug(n)}`}>{n}</a></>)} {main.length === 1 ? 'County' : 'counties'}.</p>
+        <p><strong>Most or all of:</strong> {main.map((n, i) => <>{i > 0 && ', '}<a href={`/counties/${countySlug(n)}/`}>{n}</a></>)} {main.length === 1 ? 'County' : 'counties'}.</p>
       )}
       {part.length > 0 && (
-        <p><strong>Parts of:</strong> {part.map((n, i) => <>{i > 0 && ', '}<a href={`/counties/${countySlug(n)}`}>{n}</a></>)} {part.length === 1 ? 'County' : 'counties'}.</p>
+        <p><strong>Parts of:</strong> {part.map((n, i) => <>{i > 0 && ', '}<a href={`/counties/${countySlug(n)}/`}>{n}</a></>)} {part.length === 1 ? 'County' : 'counties'}.</p>
       )}
       <p><strong>Communities include:</strong> {u.cities.join(', ')}.</p>
       <p>
         Utility lines don't follow county or town borders exactly.
-        <a href="/zip-lookup">Check your ZIP code</a>, or look for the utility name on your electric bill.
+        <a href="/zip-lookup/">Check your ZIP code</a>, or look for the utility name on your electric bill.
       </p>
 
       <h2>How community solar would work on your {u.name} bill</h2>
@@ -151,8 +151,8 @@ const jsonLd = {
 
       <h2>Other Pennsylvania utilities</h2>
       <ul class="chips">
-        {others.map((o) => <li><a href={`/utilities/${o.slug}`}>{o.name}</a></li>)}
-        <li><a href="/utilities#other">Smaller utilities and co-ops</a></li>
+        {others.map((o) => <li><a href={`/utilities/${o.slug}/`}>{o.name}</a></li>)}
+        <li><a href="/utilities/#other">Smaller utilities and co-ops</a></li>
       </ul>
 
       <h2>Sources</h2>

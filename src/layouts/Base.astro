@@ -77,11 +77,11 @@ const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const nav = [
-  { href: '/what-is-community-solar', label: 'How it works' },
-  { href: '/why-community-solar', label: 'Why community solar' },
-  { href: '/zip-lookup', label: 'Check your ZIP' },
-  { href: '/pennsylvania', label: 'Pennsylvania status' },
-  { href: '/about', label: 'About' },
+  { href: '/what-is-community-solar/', label: 'How it works' },
+  { href: '/why-community-solar/', label: 'Why community solar' },
+  { href: '/zip-lookup/', label: 'Check your ZIP' },
+  { href: '/pennsylvania/', label: 'Pennsylvania status' },
+  { href: '/about/', label: 'About' },
 ];
 ---
 <!doctype html>
@@ -126,7 +126,7 @@ const nav = [
         <a class="brand" href="/"><img src="/favicon.svg" alt="CommunitySolarPA logo" />CommunitySolarPA</a>
         <nav class="nav" aria-label="Main">
           {nav.map((n) => (
-            <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
+            <a href={n.href} aria-current={(path + '/').startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
           ))}
           <a class="cta" href="/#notify">Get notified</a>
         </nav>
@@ -138,7 +138,7 @@ const nav = [
     <footer class="site-footer">
       <div class="wrap">
         <div>© {new Date().getFullYear()} CommunitySolarPA.org · A Pennsylvania community solar information project</div>
-        <div><a href="/why-community-solar">Why community solar</a> · <a href="/counties">Counties</a> · <a href="/utilities">Utility guides</a> · <a href="/zip-lookup">ZIP lookup</a> · <a href="https://www.reddit.com/r/communitysolarpa/" rel="noopener">r/communitysolarpa on Reddit</a> · <a href="https://www.facebook.com/communitysolarpa" rel="noopener">CommunitySolarPA on Facebook</a> · <a href="https://www.youtube.com/@CommunitySolarPA" rel="noopener">CommunitySolarPA on YouTube</a> · <a href="/privacy">Privacy</a> · <a href="mailto:hello@communitysolarpa.org">hello@communitysolarpa.org</a></div>
+        <div><a href="/why-community-solar/">Why community solar</a> · <a href="/counties/">Counties</a> · <a href="/utilities/">Utility guides</a> · <a href="/zip-lookup/">ZIP lookup</a> · <a href="/solar-for-nonprofits/">Nonprofits &amp; congregations</a> · <a href="/solar-farms-and-your-land/">Solar farms &amp; your land</a> · <a href="/solar-offers-red-flags/">Solar offer red flags</a> · <a href="https://www.reddit.com/r/communitysolarpa/" rel="noopener">r/communitysolarpa on Reddit</a> · <a href="https://www.facebook.com/communitysolarpa" rel="noopener">CommunitySolarPA on Facebook</a> · <a href="https://www.youtube.com/@CommunitySolarPA" rel="noopener">CommunitySolarPA on YouTube</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@communitysolarpa.org">hello@communitysolarpa.org</a></div>
       </div>
     </footer>
   </body>

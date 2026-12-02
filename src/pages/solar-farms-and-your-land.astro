@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+
+const lastReviewed = 'December 2, 2026';
+
+const faqs = [
+  {
+    q: 'What does "special use" or "special exception" mean on a solar farm notice?',
+    a: 'It means the local zoning ordinance allows a solar farm in that zoning district only after a public hearing. For a special exception, the zoning hearing board decides whether the project meets the criteria written in the ordinance. For a conditional use, the township supervisors or borough council decide. Either way, the hearing is public and residents can attend and speak.',
+  },
+  {
+    q: 'Who approves solar farms in Pennsylvania?',
+    a: 'Mostly local governments. Townships, boroughs and cities zone land under the Pennsylvania Municipalities Planning Code, and in places without local zoning, the county ordinance applies. The county conservation district must also approve the erosion, sediment and stormwater plans for a large project.',
+  },
+  {
+    q: 'Is a solar farm an agricultural use in Pennsylvania?',
+    a: 'Usually not, under local zoning. In January 2026 the Commonwealth Court ruled that a proposed "agrivoltaics" solar farm with grazing sheep was not an agricultural use under West Lampeter Township\'s ordinance, so it had to meet the size limit for non-farm uses.',
+  },
+  {
+    q: 'Should I sign a solar option agreement?',
+    a: 'Only after an attorney has reviewed it. An option gives the developer, not the landowner, the right to go ahead with a lease, usually within 2 to 5 years, and signing it usually means agreeing to the lease terms attached to it. Many options are never built.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Solar Farms in PA: Zoning, Public Notices & Land Leases"
+  description="How solar farms get approved in Pennsylvania, what a special use or public notice means, and what landowners should know before signing a solar lease."
+  breadcrumbs={[{ name: 'Solar farms and your land', href: '/solar-farms-and-your-land/' }]}
+  schema={[faqSchema]}
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">For landowners and neighbors</div>
+      <h1>Solar farms and your land</h1>
+      <p class="lede">
+        Thousands of Pennsylvania landowners have been approached by solar developers, and townships across the state
+        are writing rules for solar farms. Here is how approvals work, what a public notice means, and what to
+        know before you sign a lease.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <h2>Who decides where a solar farm goes</h2>
+      <p>
+        In Pennsylvania, zoning is local. Townships, boroughs and cities write zoning ordinances under the
+        Municipalities Planning Code, and some counties zone for municipalities that don't have their own. Where an
+        ordinance addresses large solar, it usually treats it as a conditional use. Where an ordinance says nothing
+        about solar, a project is generally reviewed as a conditional use or special exception.
+      </p>
+      <p>
+        Beyond zoning, a large project needs a land development plan, and the county conservation district has to approve
+        its erosion, sediment and stormwater plans. Ordinances often add rules on setbacks, fencing, screening, glare
+        and decommissioning bonds.
+      </p>
+
+      <h2>Reading a "special use" or public notice</h2>
+      <p>
+        A notice in the paper or on a sign that says "solar special exception," "conditional use" or "public hearing"
+        means a developer has applied and a hearing is scheduled. The two terms mean different deciders:
+      </p>
+      <ul>
+        <li><strong>Special exception:</strong> the zoning hearing board decides whether the project meets the criteria already written in the ordinance.</li>
+        <li><strong>Conditional use:</strong> the township supervisors, borough council or county commissioners decide, also against written criteria.</li>
+      </ul>
+      <p>
+        Hearings are public. Neighbors can attend, ask questions and testify, and people who take part may have the
+        right to appeal. To read the rules that apply, find your township's zoning ordinance on its website or look it up
+        in <a href="https://celp.psu.edu/solarordinance/" rel="noopener">Penn State's database of Pennsylvania solar ordinance provisions</a>.
+        Not sure which county guide covers you? <a href="/counties/">Find your county</a>.
+      </p>
+
+      <h2>A 2026 court ruling to know</h2>
+      <p>
+        On January 15, 2026, the Commonwealth Court decided <em>West Lampeter Solar 1, LLC v. West Lampeter Township
+        Zoning Hearing Board</em> in Lancaster County. A developer wanted to build a 25-acre "agrivoltaics" solar farm,
+        with sheep grazing under the panels, on a 55-acre property in an agricultural district. The court agreed that
+        it was not an agricultural use, so it had to meet the township's 5-acre limit for non-farm uses, and the
+        special exception was denied. Grazing or crops under panels don't by themselves make a solar farm farming
+        under a local ordinance.
+      </p>
+
+      <h2>If a developer asks to lease your land</h2>
+      <p>
+        Most solar leases start with an option agreement. It gives the developer, not you, the right to go ahead,
+        usually within 2 to 5 years, and when you sign it you usually agree to the full lease terms attached to it.
+        Many optioned sites are never built, so Penn State Extension suggests reading the contract as if it will be
+        built, while planning your finances without counting on the payments.
+      </p>
+      <ul>
+        <li><strong>Length:</strong> a lease can run as long as 50 years, often with extensions at the developer's choice, and the developer can usually sell or assign it.</li>
+        <li><strong>Your other uses:</strong> a lease may limit farming, timber, hunting, or future oil and gas leases on the rest of your property.</li>
+        <li><strong>Payments:</strong> usually per acre, and offers vary widely across the state. Landowners and their attorneys can often negotiate better terms.</li>
+        <li><strong>The end:</strong> look for a decommissioning plan and a bond that pays to remove the equipment and restore the land.</li>
+        <li><strong>The company:</strong> check that it is registered with the Pennsylvania Department of State and properly bonded.</li>
+      </ul>
+      <p>Have an attorney who knows solar leases review any agreement before you sign.</p>
+
+      <h2>Where community solar fits</h2>
+      <p>
+        Community solar projects are much smaller than the utility-scale farms behind most lease offers. Under HB 504
+        as passed by the State House, projects could be up to 5 megawatts, or 20 megawatts on rooftops and brownfields,
+        and at least half of each project would serve small subscribers such as households and farms. Projects that
+        size need land close to the homes they serve. Pennsylvania has no program yet;
+        <a href="/pennsylvania/">see where the bill stands</a>.
+      </p>
+
+      <h2>Common questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <h2>Guides for landowners</h2>
+      <ul class="sources">
+        <li><a href="https://extension.psu.edu/pennsylvania-landowners-guide-to-utility-scale-solar-leasing" rel="noopener">Penn State Extension: Pennsylvania Landowners Guide to Utility-Scale Solar Leasing</a></li>
+        <li><a href="https://extension.psu.edu/landowner-leasing-for-utility-scale-solar-farms" rel="noopener">Penn State Extension: Landowner Leasing for Utility Scale Solar Farms</a></li>
+        <li><a href="https://www.pa.gov/agencies/dep/residents/solar-energy-resource-hub/landowner-resources" rel="noopener">Pennsylvania DEP: Landowner resources for grid-scale solar</a> (includes the Pennsylvania Solar Center's landowner guidebook)</li>
+        <li><a href="https://www.PUC.pa.gov/media/2792/24_solar_land_lease_agreements_for_landowners_faq.pdf" rel="noopener">Pennsylvania PUC: Solar land lease agreements for landowners (FAQ)</a></li>
+      </ul>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://extension.psu.edu/ordinance-considerations-for-grid-scale-solar-development" rel="noopener">Penn State Extension: Ordinance considerations for grid-scale solar development</a></li>
+        <li><a href="https://celp.psu.edu/solarordinance/" rel="noopener">Penn State Center for Energy Law and Policy: Pennsylvania solar ordinance provisions</a></li>
+        <li><a href="https://www.pacourts.us/assets/opinions/Commonwealth/out/76CD25_1-15-26.pdf" rel="noopener">Commonwealth Court: West Lampeter Solar 1, LLC v. West Lampeter Township ZHB, No. 76 C.D. 2025 (Jan. 15, 2026)</a></li>
+        <li><a href="https://www.jdsupra.com/legalnews/commonwealth-court-examines-whether-9102172/" rel="noopener">JD Supra: Commonwealth Court examines whether an agrivoltaic project is agriculture</a></li>
+        <li><a href="https://aglaw.psu.edu/wp-content/uploads/2021/01/Solar-Leasing.How-it-Works-and-When-it-Doesnt.1.12.21-Website-Version.pdf" rel="noopener">Penn State Center for Agricultural and Shale Law: Solar leasing, how it works and when it doesn't</a></li>
+        <li><a href="https://www.palegis.us/legislation/bills/2025/hb504" rel="noopener">Pennsylvania General Assembly: HB 504</a></li>
+      </ul>
+      <p class="updated">Last reviewed {lastReviewed}. This page is general information, not legal advice.</p>
+    </div>
+  </section>
+
+  <Signup />
+</Base>
+
+<style>
+  .sources { font-size: .95rem; }
+  details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>

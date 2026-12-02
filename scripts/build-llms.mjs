@@ -52,7 +52,7 @@ const pages = walk(DIST).map((file) => {
   const html = readFileSync(file, 'utf8');
   return {
     route,
-    url: SITE + (route === '/' ? '/' : route),
+    url: SITE + (route === '/' ? '/' : route + '/'),
     title: meta(html, /<title>([\s\S]*?)<\/title>/i).replace(/ \| CommunitySolarPA$/, ''),
     description: meta(html, /<meta name="description" content="([^"]*)"/i),
     text: toText(html),
@@ -62,6 +62,7 @@ const pages = walk(DIST).map((file) => {
 const groups = [
   ['Start here', (r) => ['/', '/what-is-community-solar', '/why-community-solar', '/pennsylvania'].includes(r)],
   ['Tools', (r) => r === '/zip-lookup'],
+  ['Guides', (r) => ['/solar-for-nonprofits', '/solar-farms-and-your-land', '/solar-offers-red-flags'].includes(r)],
   ['Pennsylvania utility guides', (r) => r.startsWith('/utilities')],
   ['County guides', (r) => r.startsWith('/counties')],
   ['About', (r) => ['/about'].includes(r)],
