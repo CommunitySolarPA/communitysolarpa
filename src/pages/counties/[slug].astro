@@ -115,14 +115,13 @@ const jsonLd = {
   title={pageTitle}
   description={pageDescription}
 
-  breadcrumbs={[{ name: 'County guides', href: '/counties/' }, { name: county, href: `/counties/${c.slug}/` }]}
+  breadcrumbs={[{ name: 'County guides', href: '/counties/' }, { name: c.name === 'Philadelphia' ? 'Philadelphia' : county, href: `/counties/${c.slug}/` }]}
   about={aboutCounty}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <div class="hero">
     <div class="wrap">
-      <div class="eyebrow"><a href="/counties/">County guides</a> · {county}</div>
       <h1>{c.h1 ?? `Community solar in ${county}`}</h1>
       <p class="lede">
         {c.lede ? (
