@@ -54,6 +54,15 @@ li { margin-bottom: .4em; }
 /* Hero */
 .hero { padding: 64px 0 48px; background: linear-gradient(180deg, var(--sun-100), var(--bg)); }
 .hero p.lede { font-size: 1.2rem; color: var(--muted); max-width: 640px; }
+/* Breadcrumb trail (rendered by Base from the breadcrumbs prop) */
+.crumbs { padding-top: 20px; font-size: .85rem; color: var(--muted); }
+.crumbs:has(+ .hero) { background: var(--sun-100); }
+.crumbs + .hero { padding-top: 20px; }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.crumbs li + li::before { content: "›"; margin-right: 4px; color: var(--muted); }
+.crumbs a { color: var(--green-600); text-decoration: none; }
+.crumbs a:hover { text-decoration: underline; }
+.crumbs [aria-current="page"] { color: var(--ink); }
 .eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--green-600); margin-bottom: .75em; }
 
 .btn { display: inline-block; background: var(--green-800); color: #fff; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 0; cursor: pointer; font-size: 1rem; }
