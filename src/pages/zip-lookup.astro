@@ -4,13 +4,13 @@ import Signup from '../components/Signup.astro';
 import { utilities, smallUtilities, ptcAsOf } from '../data/utilities';
 
 const utilData = Object.fromEntries([
-  ...utilities.map((u) => [u.code, { name: u.name, url: `/utilities/${u.slug}`, ptc: u.ptc }]),
-  ...smallUtilities.map((s) => [s.code, { name: s.name, url: '/utilities#other', ptc: null }]),
+  ...utilities.map((u) => [u.code, { name: u.name, url: `/utilities/${u.slug}/`, ptc: u.ptc }]),
+  ...smallUtilities.map((s) => [s.code, { name: s.name, url: '/utilities/#other', ptc: null }]),
 ]);
 ---
 <Base
-  title="Community solar ZIP code lookup for Pennsylvania"
-  description="Enter your Pennsylvania ZIP code to see your electric utility, its price to compare, and what community solar would mean for your area."
+  title="Community Solar Near You in PA: Check Your ZIP Code"
+  description="Enter your Pennsylvania ZIP code to see your electric utility and its price to compare, and get notified when community solar opens where you live."
 >
   <div class="hero">
     <div class="wrap">
@@ -39,7 +39,7 @@ const utilData = Object.fromEntries([
       </p>
       <p>
         Some ZIP codes are split between two utilities. If yours is, the utility name on your
-        electric bill settles it. You can also browse <a href="/utilities">all utility guides</a>.
+        electric bill settles it. You can also browse <a href="/utilities/">all utility guides</a>.
       </p>
       <p class="updated">
         Service areas are based on the U.S. Department of Energy's electric utilities by ZIP code
@@ -72,19 +72,19 @@ const utilData = Object.fromEntries([
 
     function render(zip, row) {
       if (!row) {
-        out.innerHTML = '<div class="result card"><h2>We couldn’t find ' + esc(zip) + '</h2><p>That doesn’t look like a Pennsylvania ZIP code in our data. Double-check it, or browse <a href="/utilities">all utility guides</a>.</p></div>';
+        out.innerHTML = '<div class="result card"><h2>We couldn’t find ' + esc(zip) + '</h2><p>That doesn’t look like a Pennsylvania ZIP code in our data. Double-check it, or browse <a href="/utilities/">all utility guides</a>.</p></div>';
         return;
       }
       var city = row[0], county = row[1], codes = row[2] || '';
       var estimated = codes.indexOf('?') !== -1;
       var coop = codes.indexOf('o') !== -1;
       var list = codes.replace(/[?o]/g, '').split('').filter(function (c) { return utilData[c]; });
-      var countyUrl = county ? '/counties/' + county.toLowerCase().replace(/\s+/g, '-') : '';
+      var countyUrl = county ? '/counties/' + county.toLowerCase().replace(/\s+/g, '-') + '/' : '';
       var place = esc(city) + (county ? ', <a href="' + countyUrl + '">' + esc(county) + ' County</a>' : '');
       var html = '<div class="result card"><div class="eyebrow">' + esc(zip) + ' · ' + place + '</div>';
 
       if (list.length === 0) {
-        html += '<h2>This area is served by a co-op or borough utility</h2><p>Pennsylvania’s community solar bill works through the state’s regulated utilities, so as written it likely wouldn’t cover co-op or borough customers. <a href="/utilities#other">Learn more</a>.</p>';
+        html += '<h2>This area is served by a co-op or borough utility</h2><p>Pennsylvania’s community solar bill works through the state’s regulated utilities, so as written it likely wouldn’t cover co-op or borough customers. <a href="/utilities/#other">Learn more</a>.</p>';
       } else {
         html += '<h2>' + (list.length === 1 ? 'Your utility is likely ' + esc(utilData[list[0]].name) : 'Your ZIP is served by ' + list.length + ' utilities') + '</h2>';
         if (list.length > 1) html += '<p>Check the utility name on your electric bill to see which one is yours.</p>';
@@ -100,7 +100,7 @@ const utilData = Object.fromEntries([
         if (estimated) html += '<p class="note">This ZIP code is mostly P.O. boxes, so we estimated from the county. Your bill will confirm it.</p>';
       }
       if (county) html += '<p><a href="' + countyUrl + '">See the ' + esc(county) + ' County community solar guide →</a></p>';
-      html += '<div class="next"><p><strong>Community solar isn’t available in Pennsylvania yet.</strong> The bill to create it, HB 504, <a href="/pennsylvania">did not pass the State Senate</a> before the 2025-2026 session ended, so a new bill has to start over in 2027. Two ways to help:</p>' +
+      html += '<div class="next"><p><strong>Community solar isn’t available in Pennsylvania yet.</strong> The bill to create it, HB 504, <a href="/pennsylvania/">did not pass the State Senate</a> before the 2025-2026 session ended, so a new bill has to start over in 2027. Anyone offering community solar here today is selling something else (<a href="/solar-offers-red-flags/">see the red flags</a>). Two ways to help:</p>' +
         '<p><a class="btn" href="#notify">Get notified for ' + esc(zip) + '</a> &nbsp; <a class="btn secondary" href="https://www.palegis.us/find-my-legislator" rel="noopener" target="_blank">Find your state senator</a></p></div>';
       html += '</div>';
       out.innerHTML = html;
