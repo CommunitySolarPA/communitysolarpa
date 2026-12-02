@@ -125,9 +125,9 @@ const input: CountyInput[] = [
       { district: 13, name: 'Scott Martin', url: 'https://www.palegis.us/senate/members/bio/1763/sen-martin' },
       {
         district: 36,
-        name: 'James Andrew Malone',
-        url: 'https://www.palegis.us/senate/members/bio/2061/sen-malone',
-        note: 'Serves through November 30, 2026. Tom Jones won the seat in the November 2026 election and takes office December 1.',
+        name: 'Tom Jones',
+        url: 'https://www.palegis.us/senate/members',
+        note: 'Won the seat in the November 2026 election and took office December 1.',
       },
       {
         district: 48,
