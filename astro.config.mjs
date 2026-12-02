@@ -34,7 +34,7 @@ function sourcesFor(pathname) {
 
 export default defineConfig({
   site: 'https://communitysolarpa.org',
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   integrations: [
     sitemap({
       serialize(item) {
