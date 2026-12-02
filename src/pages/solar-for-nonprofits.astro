@@ -1,0 +1,142 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+
+const lastReviewed = 'December 2, 2026';
+
+const faqs = [
+  {
+    q: 'Can a Pennsylvania nonprofit still get the federal solar tax credit?',
+    a: 'Possibly. Under the One Big Beautiful Bill Act, solar projects that began construction by July 4, 2026 keep the federal credit. Projects that start after that date must be placed in service by December 31, 2027. Tax-exempt organizations, schools and local governments can receive the credit as a direct payment, called elective pay. Talk to a tax professional before counting on it.',
+  },
+  {
+    q: 'Can a church or nonprofit join community solar in Pennsylvania?',
+    a: 'Not yet. Pennsylvania has no community solar program. The bill to create one, HB 504, did not pass the State Senate before the 2025-2026 session ended. In states that have programs, nonprofits and houses of worship can usually subscribe the same way households do.',
+  },
+  {
+    q: 'Where can a Pennsylvania nonprofit get free help going solar?',
+    a: 'The Pennsylvania Solar Center helps nonprofits and small businesses learn whether solar works for them. In the Philadelphia area, Solarize Greater Philadelphia helps nonprofits and businesses, and the Philadelphia Solar Energy Association publishes a solar toolkit for nonprofits.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Solar for Nonprofits, Churches & Schools in Pennsylvania"
+  description="How Pennsylvania nonprofits, congregations and schools can go solar: the federal credit deadline, Solar for Schools grants, free help, and community solar."
+  breadcrumbs={[{ name: 'Solar for nonprofits', href: '/solar-for-nonprofits/' }]}
+  schema={[faqSchema]}
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Nonprofits, congregations and schools</div>
+      <h1>Solar for nonprofits, churches and schools in Pennsylvania</h1>
+      <p class="lede">
+        Pennsylvania organizations can own solar today, and some federal and state money still applies, but the
+        deadlines are tight. For groups without a good roof, community solar would add another option once the
+        state creates a program.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <h2>The federal credit: the date that matters now</h2>
+      <p>
+        The federal clean electricity investment credit (Section 48E) pays 30% of the cost of most small solar
+        projects. The One Big Beautiful Bill Act, signed July 4, 2025, cut it short for solar: projects
+        had to begin construction by July 4, 2026, and projects that begin construction after that date must
+        be placed in service by December 31, 2027.
+      </p>
+      <p>
+        Nonprofits, congregations, schools and local governments don't owe income tax, so they can take the credit
+        as a direct payment from the IRS, called elective pay. If your organization starts a project now, plan for it
+        to be finished and running before the end of 2027, and get tax advice on what counts as "placed in service."
+      </p>
+
+      <h2>Pennsylvania programs and free help</h2>
+      <p>
+        <strong>Solar for Schools.</strong> The state's Solar for Schools grant program was renewed for a third year in
+        the 2026-27 budget with $25 million. School districts, charter and cyber charter schools, community colleges
+        and other educational entities are eligible.
+      </p>
+      <p>
+        <strong>Pennsylvania Solar Center.</strong> A statewide nonprofit that helps other nonprofits, small businesses,
+        schools and towns find out whether solar works for them and connects them to installers and financing. Its
+        GET Solar program with Capital Good Fund plans nearly 70 projects over four years.
+      </p>
+      <p>
+        <strong>Philadelphia region.</strong> The Philadelphia Energy Authority's Solarize Greater Philadelphia helps
+        nonprofits and businesses buy solar, and the Philadelphia Solar Energy Association publishes a
+        <a href="https://phennd.org/update/solar-toolkit-for-nonprofits/" rel="noopener">solar toolkit for nonprofits</a>.
+        See also <a href="/counties/philadelphia/">community solar in Philadelphia</a>.
+      </p>
+      <p>
+        <strong>State agencies.</strong> The Department of Environmental Protection keeps a
+        <a href="https://www.pa.gov/agencies/dep/residents/solar-energy-resource-hub/businesses" rel="noopener">solar resource page for organizations</a>,
+        including state financing through the Pennsylvania Energy Development Authority and solar renewable energy
+        credits under the state's Alternative Energy Portfolio Standard.
+      </p>
+
+      <h2>No usable roof? Where community solar fits</h2>
+      <p>
+        Many congregations and nonprofits rent their space, share a building, or have an old or shaded roof. In the
+        roughly 20 states with community solar, these organizations can subscribe to a share of a nearby project and
+        get a credit on their electric bill, with nothing installed on their building. Pennsylvania doesn't have that
+        option yet. <a href="/pennsylvania/">See where the state's bill stands</a>.
+      </p>
+      <p>
+        Some Pennsylvania groups have found a middle path. In Philadelphia's Hunting Park, One Hope Community Church
+        hosts a 27-kilowatt array owned by a neighborhood nonprofit, which shares the value with low-income neighbors
+        through yearly grants. That workaround exists because state law doesn't yet allow true community solar.
+      </p>
+
+      <h2>Questions to ask before you sign</h2>
+      <ul>
+        <li>Who owns the system: your organization, or a company that sells you the power (a power purchase agreement)? Only an owner can claim the federal credit.</li>
+        <li>What is the installer's schedule, and is it realistic for being placed in service before December 31, 2027?</li>
+        <li>Is the roof sound for 25 years, or will it need replacing under the panels?</li>
+        <li>Who handles maintenance, monitoring and insurance?</li>
+        <li>How does the estimate compare with your utility's <a href="/utilities/">price to compare</a> and your actual bills?</li>
+      </ul>
+
+      <h2>Common questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <div class="callout">
+        <strong>Organizers:</strong> congregations, schools and nonprofits are some of the most trusted voices for
+        community solar. <a href="#notify">Join the list</a> to hear when a new bill is introduced in 2027.
+      </div>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://seia.org/wp-content/uploads/2025/07/OBBB-fact-sheet_july-2025.pdf" rel="noopener">SEIA: One Big Beautiful Bill fact sheet (July 2025)</a></li>
+        <li><a href="https://www.acenet.edu/Documents/IRA_OBBB_Brief_120925.pdf" rel="noopener">American Council on Education: changes to elective-pay energy credits under the OBBBA</a></li>
+        <li><a href="https://www.sierraclub.org/pennsylvania/blog/2025/11/clean-energy-outreach-and-promoting-solar-installs-non-profit" rel="noopener">Sierra Club Pennsylvania: promoting solar installs to nonprofit organizations</a></li>
+        <li><a href="https://pahouse.com/InTheNews/NewsRelease/?id=144429" rel="noopener">PA House: Solar for Schools renewed with $25 million (July 2026)</a></li>
+        <li><a href="https://www.newsfromthestates.com/article/pa-solar-schools-program-renewed-third-year" rel="noopener">Pennsylvania Capital-Star: Solar for Schools renewed for a third year</a></li>
+        <li><a href="https://www.solarpowerworldonline.com/2026/03/pa-solar-center-program-initiates-70-new-projects-in-pennsylvania/" rel="noopener">Solar Power World: PA Solar Center program initiates 70 new projects (March 2026)</a></li>
+        <li><a href="https://www.pa.gov/agencies/dep/residents/solar-energy-resource-hub/businesses" rel="noopener">Pennsylvania DEP: solar for businesses and organizations</a></li>
+        <li><a href="https://phennd.org/update/solar-toolkit-for-nonprofits/" rel="noopener">Philadelphia Solar Energy Association: Solar Toolkit for Nonprofits</a></li>
+        <li><a href="https://whyy.org/articles/hunting-park-solar-one-hope-community-church/" rel="noopener">WHYY: One Hope Community Church solar in Hunting Park</a></li>
+      </ul>
+      <p class="updated">Last reviewed {lastReviewed}. This page is general information, not tax or legal advice.</p>
+    </div>
+  </section>
+
+  <Signup />
+</Base>
+
+<style>
+  .sources { font-size: .95rem; }
+  details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>
