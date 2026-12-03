@@ -1,0 +1,352 @@
+{
+ "source": {
+  "label": "Penn State Center for Economic and Community Development: Potential Economic Impact of Community Solar in Pennsylvania (2020), Table 1",
+  "url": "https://aese.psu.edu/research/centers/cecd/publications/economic-analyses-including-covid-19-analysis/economic-impact/economic-impact-of-community-solar_sept-2020_psu-cecd.pdf",
+  "dataFrom": "Coalition for Community Solar Access",
+  "year": 2020
+ },
+ "totals": {
+  "facilities": 235,
+  "mw": 1033,
+  "acres": 4172,
+  "counties": 48
+ },
+ "counties": {
+  "Adams": {
+   "facilities": 3,
+   "mw": 15,
+   "acres": 60,
+   "rank": 26,
+   "tied": true
+  },
+  "Allegheny": {
+   "facilities": 3,
+   "mw": 15,
+   "acres": 60,
+   "rank": 26,
+   "tied": true
+  },
+  "Beaver": {
+   "facilities": 4,
+   "mw": 20,
+   "acres": 80,
+   "rank": 19,
+   "tied": true
+  },
+  "Bedford": {
+   "facilities": 3,
+   "mw": 15,
+   "acres": 60,
+   "rank": 26,
+   "tied": true
+  },
+  "Berks": {
+   "facilities": 7,
+   "mw": 34,
+   "acres": 136,
+   "rank": 9,
+   "tied": false
+  },
+  "Blair": {
+   "facilities": 2,
+   "mw": 5,
+   "acres": 20,
+   "rank": 33,
+   "tied": true
+  },
+  "Bradford": {
+   "facilities": 2,
+   "mw": 4,
+   "acres": 16,
+   "rank": 33,
+   "tied": true
+  },
+  "Bucks": {
+   "facilities": 13,
+   "mw": 64,
+   "acres": 256,
+   "rank": 3,
+   "tied": false
+  },
+  "Butler": {
+   "facilities": 2,
+   "mw": 4,
+   "acres": 16,
+   "rank": 33,
+   "tied": true
+  },
+  "Cambria": {
+   "facilities": 2,
+   "mw": 10,
+   "acres": 40,
+   "rank": 33,
+   "tied": true
+  },
+  "Carbon": {
+   "facilities": 2,
+   "mw": 10,
+   "acres": 40,
+   "rank": 33,
+   "tied": true
+  },
+  "Centre": {
+   "facilities": 6,
+   "mw": 31,
+   "acres": 124,
+   "rank": 10,
+   "tied": true
+  },
+  "Chester": {
+   "facilities": 14,
+   "mw": 69,
+   "acres": 276,
+   "rank": 2,
+   "tied": false
+  },
+  "Clarion": {
+   "facilities": 2,
+   "mw": 10,
+   "acres": 40,
+   "rank": 33,
+   "tied": true
+  },
+  "Columbia": {
+   "facilities": 9,
+   "mw": 45,
+   "acres": 220,
+   "rank": 7,
+   "tied": true
+  },
+  "Crawford": {
+   "facilities": 2,
+   "mw": 10,
+   "acres": 40,
+   "rank": 33,
+   "tied": true
+  },
+  "Cumberland": {
+   "facilities": 2,
+   "mw": 10,
+   "acres": 40,
+   "rank": 33,
+   "tied": true
+  },
+  "Dauphin": {
+   "facilities": 6,
+   "mw": 27,
+   "acres": 108,
+   "rank": 10,
+   "tied": true
+  },
+  "Erie": {
+   "facilities": 12,
+   "mw": 48,
+   "acres": 192,
+   "rank": 4,
+   "tied": false
+  },
+  "Fayette": {
+   "facilities": 4,
+   "mw": 18,
+   "acres": 72,
+   "rank": 19,
+   "tied": true
+  },
+  "Franklin": {
+   "facilities": 4,
+   "mw": 20,
+   "acres": 80,
+   "rank": 19,
+   "tied": true
+  },
+  "Fulton": {
+   "facilities": 2,
+   "mw": 5,
+   "acres": 20,
+   "rank": 33,
+   "tied": true
+  },
+  "Indiana": {
+   "facilities": 4,
+   "mw": 16,
+   "acres": 64,
+   "rank": 19,
+   "tied": true
+  },
+  "Juniata": {
+   "facilities": 4,
+   "mw": 15,
+   "acres": 60,
+   "rank": 19,
+   "tied": true
+  },
+  "Lackawanna": {
+   "facilities": 2,
+   "mw": 5,
+   "acres": 20,
+   "rank": 33,
+   "tied": true
+  },
+  "Lancaster": {
+   "facilities": 5,
+   "mw": 25,
+   "acres": 100,
+   "rank": 14,
+   "tied": true
+  },
+  "Lawrence": {
+   "facilities": 2,
+   "mw": 3,
+   "acres": 12,
+   "rank": 33,
+   "tied": true
+  },
+  "Lebanon": {
+   "facilities": 6,
+   "mw": 29,
+   "acres": 116,
+   "rank": 10,
+   "tied": true
+  },
+  "Lehigh": {
+   "facilities": 4,
+   "mw": 15,
+   "acres": 60,
+   "rank": 19,
+   "tied": true
+  },
+  "Luzerne": {
+   "facilities": 3,
+   "mw": 20,
+   "acres": 80,
+   "rank": 26,
+   "tied": true
+  },
+  "Lycoming": {
+   "facilities": 5,
+   "mw": 23,
+   "acres": 92,
+   "rank": 14,
+   "tied": true
+  },
+  "Mercer": {
+   "facilities": 10,
+   "mw": 28,
+   "acres": 112,
+   "rank": 5,
+   "tied": true
+  },
+  "Monroe": {
+   "facilities": 5,
+   "mw": 25,
+   "acres": 100,
+   "rank": 14,
+   "tied": true
+  },
+  "Montgomery": {
+   "facilities": 10,
+   "mw": 50,
+   "acres": 200,
+   "rank": 5,
+   "tied": true
+  },
+  "Montour": {
+   "facilities": 2,
+   "mw": 4,
+   "acres": 16,
+   "rank": 33,
+   "tied": true
+  },
+  "Northampton": {
+   "facilities": 4,
+   "mw": 20,
+   "acres": 80,
+   "rank": 19,
+   "tied": true
+  },
+  "Northumberland": {
+   "facilities": 5,
+   "mw": 17,
+   "acres": 68,
+   "rank": 14,
+   "tied": true
+  },
+  "Perry": {
+   "facilities": 3,
+   "mw": 15,
+   "acres": 60,
+   "rank": 26,
+   "tied": true
+  },
+  "Schuylkill": {
+   "facilities": 5,
+   "mw": 15,
+   "acres": 60,
+   "rank": 14,
+   "tied": true
+  },
+  "Snyder": {
+   "facilities": 3,
+   "mw": 15,
+   "acres": 60,
+   "rank": 26,
+   "tied": true
+  },
+  "Somerset": {
+   "facilities": 2,
+   "mw": 9,
+   "acres": 36,
+   "rank": 33,
+   "tied": true
+  },
+  "Tioga": {
+   "facilities": 2,
+   "mw": 5,
+   "acres": 20,
+   "rank": 33,
+   "tied": true
+  },
+  "Union": {
+   "facilities": 2,
+   "mw": 10,
+   "acres": 40,
+   "rank": 33,
+   "tied": true
+  },
+  "Venango": {
+   "facilities": 2,
+   "mw": 5,
+   "acres": 20,
+   "rank": 33,
+   "tied": true
+  },
+  "Washington": {
+   "facilities": 3,
+   "mw": 15,
+   "acres": 60,
+   "rank": 26,
+   "tied": true
+  },
+  "Wayne": {
+   "facilities": 6,
+   "mw": 28,
+   "acres": 112,
+   "rank": 10,
+   "tied": true
+  },
+  "Westmoreland": {
+   "facilities": 9,
+   "mw": 42,
+   "acres": 168,
+   "rank": 7,
+   "tied": true
+  },
+  "York": {
+   "facilities": 21,
+   "mw": 90,
+   "acres": 360,
+   "rank": 1,
+   "tied": false
+  }
+ }
+}
