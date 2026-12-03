@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
 
-const lastReviewed = 'December 2, 2026';
 
 const faqs = [
   {
@@ -29,6 +28,7 @@ const faqSchema = {
   description="How Pennsylvania nonprofits, congregations and schools can go solar: the federal credit deadline, Solar for Schools grants, free help, and community solar."
   breadcrumbs={[{ name: 'Solar for nonprofits', href: '/solar-for-nonprofits/' }]}
   schema={[faqSchema]}
+  reviewed="2026-12-02"
 >
   <div class="hero">
     <div class="wrap">
@@ -128,7 +128,7 @@ const faqSchema = {
         <li><a href="https://phennd.org/update/solar-toolkit-for-nonprofits/" rel="noopener">Philadelphia Solar Energy Association: Solar Toolkit for Nonprofits</a></li>
         <li><a href="https://whyy.org/articles/hunting-park-solar-one-hope-community-church/" rel="noopener">WHYY: One Hope Community Church solar in Hunting Park</a></li>
       </ul>
-      <p class="updated">Last reviewed {lastReviewed}. This page is general information, not tax or legal advice.</p>
+      <p class="updated">This page is general information, not tax or legal advice.</p>
     </div>
   </section>
 
