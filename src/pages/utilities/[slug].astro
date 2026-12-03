@@ -65,6 +65,7 @@ const jsonLd = {
 
   breadcrumbs={[{ name: 'Utility guides', href: '/utilities/' }, { name: u.name, href: `/utilities/${u.slug}/` }]}
   about={aboutUtility}
+  reviewed="2026-12-02"
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -156,6 +157,7 @@ const jsonLd = {
 
       <h2>Sources</h2>
       <ul class="sources">
+        <li><a href="https://www.puc.pa.gov/press-release/2026/puc-encourages-consumers-to-prepare-for-rising-winter-electric-costs-as-december-1-brings-price-changes-11132026" rel="noopener">PA Public Utility Commission: December 1, 2026 price to compare changes</a></li>
         <li><a href="https://www.papowerswitch.com/" rel="noopener">PA PowerSwitch (PA Public Utility Commission): price to compare by utility</a></li>
         <li><a href="https://www.palegis.us/legislation/bills/2025/hb504" rel="noopener">Pennsylvania General Assembly: HB 504 bill information</a></li>
         <li><a href="https://data.openei.org/submissions/5993" rel="noopener">U.S. Department of Energy / OpenEI: electric utilities by ZIP code (2022), used for the service area above</a></li>
