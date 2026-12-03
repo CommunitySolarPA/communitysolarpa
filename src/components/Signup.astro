@@ -43,6 +43,8 @@
                 <div class="g-recaptcha" data-sitekey="6Lf1KHQUAAAAAFNKEX1hdSWCS3mRMv4FlFaNslaD"></div>
               </div>
 
+              <input type="hidden" name="fields[signup_page]" class="ml-signup-page" value="" />
+              <input type="hidden" name="fields[signup_source]" class="ml-signup-source" value="" />
               <input type="hidden" name="ml-submit" value="1" />
               <div class="ml-form-embedSubmit">
                 <button type="submit" class="primary btn">Notify me</button>
@@ -68,6 +70,25 @@
 </section>
 
 <script is:inline>
+  // Record which page and traffic source each sign-up came from (MailerLite fields
+  // signup_page and signup_source). Source = utm_source, else the referring site, else "direct".
+  // Kept for the visit in sessionStorage, so a reader who browses a few pages keeps the original source.
+  (function () {
+    var src;
+    try {
+      var q = new URLSearchParams(location.search);
+      src = q.get('utm_source');
+      if (!src && document.referrer) {
+        var host = new URL(document.referrer).hostname.replace(/^www\./, '');
+        if (host && host !== location.hostname.replace(/^www\./, '')) src = host;
+      }
+      var saved = sessionStorage.getItem('csp_source');
+      if (src) sessionStorage.setItem('csp_source', src); else src = saved;
+    } catch (e) {}
+    document.querySelectorAll('.ml-signup-page').forEach(function (el) { el.value = location.pathname; });
+    document.querySelectorAll('.ml-signup-source').forEach(function (el) { el.value = (src || 'direct').slice(0, 100); });
+  })();
+
   function ml_webform_success_47209845() {
     var $ = window.ml_jQuery || window.jQuery;
     $('.ml-subscribe-form-47209845 .row-success').show();
