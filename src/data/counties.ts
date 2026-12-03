@@ -97,7 +97,7 @@ const input: CountyInput[] = [
       heading: 'Two main utilities, two prices',
       body: [
         'Most of Allegheny County, including most of Pittsburgh, gets its power from Duquesne Light. West Penn Power serves communities around the edges of the county, such as Natrona Heights, Brackenridge, South Park and West Elizabeth, and shares many others with Duquesne Light, and Penn Power serves some areas in the north. A few areas in the north are served by a rural electric co-op.',
-        'That matters because each utility has its own price to compare, and community solar credits would come through your own utility\'s bill. As of October 2026, Duquesne Light\'s price to compare was 14.14¢ per kWh and West Penn Power\'s was 12.07¢.',
+        'That matters because each utility has its own price to compare, and community solar credits would come through your own utility\'s bill. Since December 1, 2026, Duquesne Light\'s price to compare has been 14.56¢ per kWh and West Penn Power\'s 12.39¢.',
         'More than a third of Allegheny County households, about 190,100, rent their home.',
       ],
     },

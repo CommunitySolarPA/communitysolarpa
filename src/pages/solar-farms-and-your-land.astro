@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
 
-const lastReviewed = 'December 2, 2026';
 
 const faqs = [
   {
@@ -33,6 +32,7 @@ const faqSchema = {
   description="How solar farms get approved in Pennsylvania, what a special use or public notice means, and what landowners should know before signing a solar lease."
   breadcrumbs={[{ name: 'Solar farms and your land', href: '/solar-farms-and-your-land/' }]}
   schema={[faqSchema]}
+  reviewed="2026-12-02"
 >
   <div class="hero">
     <div class="wrap">
@@ -137,7 +137,7 @@ const faqSchema = {
         <li><a href="https://aglaw.psu.edu/wp-content/uploads/2021/01/Solar-Leasing.How-it-Works-and-When-it-Doesnt.1.12.21-Website-Version.pdf" rel="noopener">Penn State Center for Agricultural and Shale Law: Solar leasing, how it works and when it doesn't</a></li>
         <li><a href="https://www.palegis.us/legislation/bills/2025/hb504" rel="noopener">Pennsylvania General Assembly: HB 504</a></li>
       </ul>
-      <p class="updated">Last reviewed {lastReviewed}. This page is general information, not legal advice.</p>
+      <p class="updated">This page is general information, not legal advice.</p>
     </div>
   </section>
 

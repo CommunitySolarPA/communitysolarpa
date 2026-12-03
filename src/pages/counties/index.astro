@@ -4,6 +4,7 @@ import Signup from '../../components/Signup.astro';
 import countyUtils from '../../data/county-utils.json';
 import { byCode, smallUtilities } from '../../data/utilities';
 import { counties } from '../../data/counties';
+import planned from '../../data/planned-projects.json';
 
 // Every Pennsylvania county, with the utilities that serve it (from DOE/OpenEI ZIP data).
 // Counties with a finished guide link to it; the rest are listed until their guides are built.
@@ -20,6 +21,11 @@ const list = Object.entries(countyUtils as Record<string, Record<string, number>
   })
   .sort((a, b) => a.name.localeCompare(b.name));
 
+const plannedRows = Object.entries(planned.counties as Record<string, { facilities: number; mw: number; acres: number }>)
+  .map(([name, p]) => ({ name, slug: guides.get(name), ...p }))
+  .sort((a, b) => b.facilities - a.facilities || b.mw - a.mw || a.name.localeCompare(b.name));
+const noneCount = 67 - plannedRows.length;
+
 const letters = [...new Set(list.map((c) => c.name[0]))];
 ---
 <Base
@@ -27,6 +33,7 @@ const letters = [...new Set(list.map((c) => c.name[0]))];
   description="Find your Pennsylvania county to see which electric utility serves it and what community solar could mean for households, renters, and farms in your area."
 
   breadcrumbs={[{ name: 'County guides', href: '/counties/' }]}
+  reviewed="2026-12-02"
 >
   <div class="hero">
     <div class="wrap">
@@ -113,6 +120,35 @@ const letters = [...new Set(list.map((c) => c.name[0]))];
       <p class="note">
         Utilities listed from the U.S. Department of Energy's electric utilities by ZIP code data (2022). Utility lines
         don't follow county borders exactly, so check your electric bill.
+      </p>
+    </div>
+  </section>
+
+  <section id="planned">
+    <div class="wrap prose">
+      <h2>Where community solar projects were already planned</h2>
+      <p>
+        In 2020, Penn State's Center for Economic and Community Development counted {planned.totals.facilities} community
+        solar projects that developers had planned in Pennsylvania: about {planned.totals.mw.toLocaleString('en-US')} megawatts
+        on {planned.totals.acres.toLocaleString('en-US')} acres in {planned.totals.counties} counties, all waiting on a state law. York, Chester and Bucks
+        counties had the most. The other {noneCount} counties had none on the list.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>County</th><th>Planned projects</th><th>Megawatts</th><th>Acres</th></tr></thead>
+          <tbody>
+            {plannedRows.map((r) => (
+              <tr>
+                <td>{r.slug ? <a href={`/counties/${r.slug}/`}>{r.name}</a> : r.name}</td>
+                <td>{r.facilities}</td><td>{r.mw}</td><td>{r.acres.toLocaleString('en-US')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Source: <a href={planned.source.url} rel="noopener">{planned.source.label}</a>, using project lists from the
+        Coalition for Community Solar Access. Plans change, and some projects may no longer be active.
       </p>
     </div>
   </section>

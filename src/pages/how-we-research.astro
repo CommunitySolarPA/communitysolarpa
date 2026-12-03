@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+---
+<Base
+  title="How We Research and Update CommunitySolarPA"
+  description="Where our facts come from, how often we check them, how we stay independent, and how to report an error on CommunitySolarPA.org."
+  breadcrumbs={[{ name: 'How we research', href: '/how-we-research/' }]}
+  reviewed="2026-12-02"
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Our standards</div>
+      <h1>How we research and update this site</h1>
+      <p class="lede">
+        Every fact on CommunitySolarPA comes from a public source that we link on the page, so you can check it
+        yourself. Here is where those facts come from, how often we recheck them, and how to tell us when we get
+        something wrong.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <h2>Where our facts come from</h2>
+      <p>We prefer primary sources: the bill text, government agencies and the original study, not a summary of them.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Topic</th><th>Source</th><th>How we use it</th></tr></thead>
+          <tbody>
+            <tr><td>Pennsylvania's community solar bill</td><td><a href="https://www.palegis.us/legislation/bills/2025/hb504" rel="noopener">Pennsylvania General Assembly</a></td><td>Bill text, votes and status. When we describe what a bill would do, we cite the version and section.</td></tr>
+            <tr><td>Prices to compare</td><td><a href="https://www.puc.pa.gov/" rel="noopener">Pennsylvania Public Utility Commission</a> and <a href="https://www.papowerswitch.com/" rel="noopener">PA PowerSwitch</a></td><td>Residential price to compare for each utility, with the date it took effect.</td></tr>
+            <tr><td>Which utility serves each ZIP code</td><td><a href="https://data.openei.org/submissions/5993" rel="noopener">U.S. Department of Energy via OpenEI</a> (2022)</td><td>ZIP lookup and county utility lists. Where the data is unclear, we say so.</td></tr>
+            <tr><td>Renters and housing types</td><td><a href="https://data.census.gov/" rel="noopener">U.S. Census Bureau</a>, American Community Survey 5-year estimates</td><td>County figures on renters, attached homes, apartments and mobile homes.</td></tr>
+            <tr><td>Planned community solar projects</td><td><a href="https://aese.psu.edu/research/centers/cecd/publications/economic-analyses-including-covid-19-analysis/economic-impact/economic-impact-of-community-solar_sept-2020_psu-cecd.pdf" rel="noopener">Penn State Center for Economic and Community Development</a> (2020)</td><td>Projects, megawatts and acres planned in each county, using data from the Coalition for Community Solar Access.</td></tr>
+            <tr><td>State senators</td><td><a href="https://www.palegis.us/senate/members" rel="noopener">Pennsylvania State Senate</a></td><td>Who represents each county, for the current session.</td></tr>
+            <tr><td>Other states' programs</td><td>State agencies, program websites and news reporting, cited on each page</td><td>How community solar works where it already exists.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How often we check</h2>
+      <ul>
+        <li><strong>Bill status:</strong> within a few days of any vote, committee action or new bill. The <a href="/pennsylvania/">Pennsylvania status page</a> shows its own review date at the top.</li>
+        <li><strong>Prices to compare:</strong> after each change, usually June 1 and December 1.</li>
+        <li><strong>Census figures:</strong> when the Census Bureau releases new 5-year estimates, usually each December.</li>
+        <li><strong>Everything else:</strong> at least twice a year.</li>
+      </ul>
+      <p>
+        Every page shows a "Last reviewed" date at the bottom. That's the last time we checked the page's facts against
+        its sources, not just the last time we fixed a typo.
+      </p>
+
+      <h2>How we write</h2>
+      <ul>
+        <li>We explain what a bill would do, and we say clearly when something is a proposal rather than law.</li>
+        <li>When a number is an estimate, or a source is old, we say so next to the number.</li>
+        <li>We use AI tools to help research and draft pages. Every fact is checked against the source we cite before a page is published.</li>
+        <li>Our guides are general information, not legal, tax or financial advice. For a contract or tax question, talk to a professional.</li>
+      </ul>
+
+      <h2>Independence</h2>
+      <p>
+        CommunitySolarPA is an independent information project. We don't sell solar, we don't take money from solar
+        companies, and we never sell or share the information people give us. Read more <a href="/about/">about us</a>
+        and our <a href="/privacy/">privacy policy</a>.
+      </p>
+
+      <h2>Corrections</h2>
+      <p>
+        If you find an error, email <a href="mailto:hello@communitysolarpa.org?subject=Correction">hello@communitysolarpa.org</a>
+        with the page and what's wrong, and a source if you have one. We check every report. When we fix a fact that
+        changes what a page means, we update its "Last reviewed" date.
+      </p>
+    </div>
+  </section>
+
+  <Signup />
+</Base>

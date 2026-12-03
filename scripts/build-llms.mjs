@@ -62,7 +62,7 @@ const pages = walk(DIST).map((file) => {
 const groups = [
   ['Start here', (r) => ['/', '/what-is-community-solar', '/why-community-solar', '/pennsylvania'].includes(r)],
   ['Tools', (r) => r === '/zip-lookup'],
-  ['Guides', (r) => ['/solar-for-nonprofits', '/solar-farms-and-your-land', '/solar-offers-red-flags'].includes(r)],
+  ['Guides', (r) => ['/solar-for-nonprofits', '/solar-farms-and-your-land', '/solar-offers-red-flags', '/how-we-research'].includes(r)],
   ['Pennsylvania utility guides', (r) => r.startsWith('/utilities')],
   ['County guides', (r) => r.startsWith('/counties')],
   ['About', (r) => ['/about'].includes(r)],
