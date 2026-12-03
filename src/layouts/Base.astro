@@ -11,9 +11,13 @@ interface Props {
   breadcrumbs?: Crumb[]; // excluding Home, which is added automatically
   about?: Record<string, unknown>; // schema.org node describing what the page is about
   schema?: Record<string, unknown>[]; // extra schema.org nodes (BlogPosting, Legislation, ...)
+  reviewed?: string; // YYYY-MM-DD: when this page's facts were last checked. Shown on the page and sent as dateModified.
 }
 
-const { title, description, noindex = false, ogType = 'website', breadcrumbs, about, schema = [] } = Astro.props;
+const { title, description, noindex = false, ogType = 'website', breadcrumbs, about, schema = [], reviewed } = Astro.props;
+const reviewedLabel = reviewed
+  ? new Date(reviewed + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+  : null;
 const siteName = 'CommunitySolarPA';
 const site = 'https://communitysolarpa.org';
 // Keep titles to about 60 characters so search results don't cut them off:
@@ -33,6 +37,8 @@ const graph: Record<string, unknown>[] = [
     logo: { '@type': 'ImageObject', url: `${site}/logo.png`, width: 512, height: 512 },
     email: 'hello@communitysolarpa.org',
     description: 'A Pennsylvania community solar information project.',
+    areaServed: { '@type': 'State', name: 'Pennsylvania' },
+    publishingPrinciples: `${site}/how-we-research/`,
     sameAs: ['https://www.reddit.com/r/communitysolarpa/', 'https://www.facebook.com/communitysolarpa', 'https://www.youtube.com/@CommunitySolarPA'],
   },
   {
@@ -56,6 +62,7 @@ if (!noindex) {
     isPartOf: { '@id': `${site}/#website` },
     primaryImageOfPage: { '@type': 'ImageObject', url: ogImage },
     ...(about ? { about } : {}),
+    ...(reviewed ? { dateModified: reviewed, lastReviewed: reviewed } : {}),
     ...(breadcrumbs ? { breadcrumb: { '@id': `${canonical.href}#breadcrumb` } } : {}),
   });
 }
@@ -150,11 +157,20 @@ const nav = [
         </nav>
       )}
       <slot />
+      {reviewedLabel && (
+        <div class="reviewed">
+          <div class="wrap">
+            Last reviewed <time datetime={reviewed}>{reviewedLabel}</time> ·
+            <a href="/how-we-research/">How we research and update this site</a> ·
+            <a href="mailto:hello@communitysolarpa.org?subject=Correction">Report an error</a>
+          </div>
+        </div>
+      )}
     </main>
     <footer class="site-footer">
       <div class="wrap">
         <div>© {new Date().getFullYear()} CommunitySolarPA.org · A Pennsylvania community solar information project</div>
-        <div><a href="/why-community-solar/">Why community solar</a> · <a href="/counties/">Counties</a> · <a href="/utilities/">Utility guides</a> · <a href="/zip-lookup/">ZIP lookup</a> · <a href="/solar-for-nonprofits/">Nonprofits &amp; congregations</a> · <a href="/solar-farms-and-your-land/">Solar farms &amp; your land</a> · <a href="/solar-offers-red-flags/">Solar offer red flags</a> · <a href="https://www.reddit.com/r/communitysolarpa/" rel="noopener">r/communitysolarpa on Reddit</a> · <a href="https://www.facebook.com/communitysolarpa" rel="noopener">CommunitySolarPA on Facebook</a> · <a href="https://www.youtube.com/@CommunitySolarPA" rel="noopener">CommunitySolarPA on YouTube</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@communitysolarpa.org">hello@communitysolarpa.org</a></div>
+        <div><a href="/why-community-solar/">Why community solar</a> · <a href="/counties/">Counties</a> · <a href="/utilities/">Utility guides</a> · <a href="/zip-lookup/">ZIP lookup</a> · <a href="/solar-for-nonprofits/">Nonprofits &amp; congregations</a> · <a href="/solar-farms-and-your-land/">Solar farms &amp; your land</a> · <a href="/solar-offers-red-flags/">Solar offer red flags</a> · <a href="https://www.reddit.com/r/communitysolarpa/" rel="noopener">r/communitysolarpa on Reddit</a> · <a href="https://www.facebook.com/communitysolarpa" rel="noopener">CommunitySolarPA on Facebook</a> · <a href="https://www.youtube.com/@CommunitySolarPA" rel="noopener">CommunitySolarPA on YouTube</a> · <a href="/how-we-research/">How we research</a> · <a href="/privacy/">Privacy</a> · <a href="mailto:hello@communitysolarpa.org">hello@communitysolarpa.org</a></div>
       </div>
     </footer>
   </body>
