@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Signup from '../../components/Signup.astro';
+import planned from '../../data/planned-projects.json';
 import BillEstimator from '../../components/BillEstimator.astro';
 import { counties, pennsylvania, acsVintage, type County } from '../../data/counties';
 import { byCode, ptcAsOf, smallUtilities } from '../../data/utilities';
@@ -38,6 +39,7 @@ const round = (n: number, to: number) => Math.round(n / to) * to;
 const smallNames: Record<string, string> = Object.fromEntries(smallUtilities.map((s) => [s.code, s.name]));
 const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
 const pct = (n: number) => n.toFixed(1) + '%';
+const ordinal = (n: number) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] ?? 'th');
 
 // ZIP codes in this county, with the utilities the data lists for each.
 const rows = Object.entries(zips as Record<string, [string, string, string]>)
@@ -65,6 +67,10 @@ const utilList = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) 
 const main = utilList[0].u;
 const others = utilList.slice(1);
 
+// Community solar projects developers had planned here in 2020 (Penn State CECD, Table 1; CCSA data).
+const plan = (planned.counties as Record<string, { facilities: number; mw: number; acres: number; rank: number; tied: boolean }>)[c.name];
+const placeName = c.name === 'Philadelphia' ? 'Philadelphia' : county;
+
 const faqs = [
   {
     q: `Which utility would my credits come through in ${county}?`,
@@ -83,6 +89,12 @@ const faqs = [
         q: `Would the solar project be in ${county}?`,
         a: `Not necessarily. A project has to connect to the same utility as its subscribers, so it could be anywhere in ${main.name}'s service area. Projects can go on rooftops, warehouses, parking lots, former industrial sites and open land, and local zoning decides where they can be built.`,
       },
+  {
+    q: `Are any community solar projects planned in ${placeName}?`,
+    a: plan
+      ? `In 2020, developers had ${plan.facilities} community solar ${plan.facilities === 1 ? 'project' : 'projects'} (about ${plan.mw} megawatts) planned in ${placeName}, according to Penn State's Center for Economic and Community Development. They were waiting on a state law, and some may no longer be active.`
+      : `Penn State's 2020 count found none planned in ${placeName}; the 235 planned projects were in 48 other counties. If a state law passes, projects could still be proposed here.`,
+  },
   {
     q: `Would community solar keep my power on during an outage?`,
     a: `No. The solar project feeds the grid, not your home, so it isn't backup power. If your area loses power, your home does too, just as it does today.`,
@@ -117,6 +129,7 @@ const jsonLd = {
 
   breadcrumbs={[{ name: 'County guides', href: '/counties/' }, { name: c.name === 'Philadelphia' ? 'Philadelphia' : county, href: `/counties/${c.slug}/` }]}
   about={aboutCounty}
+  reviewed="2026-12-02"
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
@@ -209,6 +222,33 @@ const jsonLd = {
       </div>
       <p class="note">U.S. Census Bureau, American Community Survey {acsVintage} 5-year estimates.</p>
 
+      <h2>Community solar projects already planned here</h2>
+      {plan ? (
+        <>
+          <p>
+            In 2020, developers had <strong>{plan.facilities} community solar {plan.facilities === 1 ? 'project' : 'projects'}</strong> planned
+            in {placeName}, totaling about <strong>{plan.mw} megawatts</strong> on roughly {fmt(plan.acres)} acres. That {plan.tied ? 'tied for' : 'ranked'} {ordinal(plan.rank)}
+            among Pennsylvania's 67 counties. Statewide, Penn State counted {planned.totals.facilities} planned projects
+            ({fmt(planned.totals.mw)} megawatts) in {planned.totals.counties} counties.
+          </p>
+          <p>
+            These projects were waiting on a state law that would let them sell shares to local subscribers. Plans
+            change over six years, so some may no longer be active, but the count shows that developers see sites and
+            interest here.
+          </p>
+        </>
+      ) : (
+        <p>
+          Penn State's 2020 count of planned community solar projects found none in {placeName}. The
+          {' '}{planned.totals.facilities} projects developers had lined up were spread across {planned.totals.counties} other counties.
+          A state law would still let projects be proposed here, on farmland, rooftops or former industrial sites.
+        </p>
+      )}
+      <p class="note">
+        Source: <a href={planned.source.url} rel="noopener">Penn State Center for Economic and Community Development (2020)</a>, using project lists from the Coalition for Community Solar Access.
+        {' '}<a href="/counties/#planned">See every county</a>.
+      </p>
+
       {c.localNote && <h2>{c.localNote.heading}</h2>}
       {c.localNote && c.localNote.body.map((p) => <p>{p}</p>)}
 
@@ -287,6 +327,7 @@ const jsonLd = {
         <li><a href="https://www.palegis.us/senate/members" rel="noopener">Pennsylvania State Senate: members, 2025-2026 session</a></li>
         {(c.sources ?? []).map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
         {c.localNote?.source && <li><a href={c.localNote.source.url} rel="noopener">{c.localNote.source.label}</a></li>}
+        <li><a href={planned.source.url} rel="noopener">{planned.source.label}</a></li>
         <li><a href="https://www.palegis.us/legislation/bills/2025/hb504" rel="noopener">Pennsylvania General Assembly: HB 504 bill information</a></li>
       </ul>
     </div>
