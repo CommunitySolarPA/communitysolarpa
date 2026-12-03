@@ -1,8 +1,22 @@
 {
   "name": "communitysolarpa",
   "compatibility_date": "2026-10-01",
+  // Worker entry: handles /api/* (MailerLite sign-up webhook, report) and the weekly cron.
+  // Everything else is served straight from the static site in dist/.
+  "main": "worker/index.js",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Weekly sign-up report: Mondays 12:00 UTC (7 am Eastern in winter, 8 am in summer).
+  "triggers": { "crons": ["0 12 * * 1"] },
+  // Cloudflare Email Sending. On the free plan it only sends to verified destination addresses.
+  "send_email": [{ "name": "EMAIL", "destination_address": "chris@communitysolarpa.org" }],
+  "vars": {
+    "ALERT_TO": "chris@communitysolarpa.org",
+    "ALERT_FROM": "alerts@communitysolarpa.org"
+  },
+  "observability": { "enabled": true }
 }
