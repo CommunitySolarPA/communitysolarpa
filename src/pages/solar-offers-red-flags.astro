@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Signup from '../components/Signup.astro';
 
-const lastReviewed = 'December 2, 2026';
 
 const flags = [
   {
@@ -52,6 +51,7 @@ const faqSchema = {
   description="There is no free solar program in Pennsylvania and no community solar to join yet. Five red flags in solar sales pitches, and the real upsides and downsides."
   breadcrumbs={[{ name: 'Solar offer red flags', href: '/solar-offers-red-flags/' }]}
   schema={[faqSchema]}
+  reviewed="2026-12-02"
 >
   <div class="hero">
     <div class="wrap">
@@ -133,7 +133,7 @@ const faqSchema = {
         <li><a href="https://www.nrel.gov/news/program/2021/sharing-the-sun-report.html" rel="noopener">NREL: Sharing the Sun report</a></li>
         <li><a href="https://www.palegis.us/legislation/bills/2025/hb504" rel="noopener">Pennsylvania General Assembly: HB 504</a></li>
       </ul>
-      <p class="updated">Last reviewed {lastReviewed}. This page is general information, not legal advice.</p>
+      <p class="updated">This page is general information, not legal advice.</p>
     </div>
   </section>
 
