@@ -54,6 +54,10 @@ li { margin-bottom: .4em; }
 /* Hero */
 .hero { padding: 64px 0 48px; background: linear-gradient(180deg, var(--sun-100), var(--bg)); }
 .hero p.lede { font-size: 1.2rem; color: var(--muted); max-width: 640px; }
+/* "Last reviewed" line rendered by Base */
+.reviewed { padding: 18px 0; font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); }
+.reviewed a { color: var(--green-600); }
+
 /* Breadcrumb trail (rendered by Base from the breadcrumbs prop) */
 .crumbs { padding-top: 20px; font-size: .85rem; color: var(--muted); }
 .crumbs:has(+ .hero) { background: var(--sun-100); }
