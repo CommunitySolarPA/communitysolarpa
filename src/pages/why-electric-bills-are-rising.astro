@@ -1,0 +1,130 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+import { utilities, ptcAsOf } from '../data/utilities';
+
+const faqs = [
+  {
+    q: 'Why is my PECO bill so high?',
+    a: 'The supply part of the bill, what PECO pays for the electricity itself, keeps rising. PECO says demand is growing faster than the region\'s supply, older power plants are retiring, and capacity costs set by the regional grid operator PJM are higher. Its supply price changed again on December 1, 2026.',
+  },
+  {
+    q: 'What is the price to compare?',
+    a: 'It is the price per kilowatt-hour your utility charges for the electricity itself if you have not picked another supplier. Utilities reset it on June 1 and December 1. Any supplier offer has to beat it to save you money.',
+  },
+  {
+    q: 'Will switching suppliers lower my bill?',
+    a: 'Sometimes. Compare offers on PAPowerSwitch.com, the state\'s official shopping site, against your price to compare. Check whether the rate is fixed or variable, how long it lasts, and whether there is a cancellation fee. Delivery charges stay with your utility whoever supplies your power.',
+  },
+  {
+    q: 'Can community solar lower my bill?',
+    a: 'In states with programs, subscribers get a credit on their utility bill for a share of a local solar project and pay less for the subscription than the credit is worth. Pennsylvania does not have a program yet, so it is not an option here today.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Why Are Electric Bills Going Up in Pennsylvania?"
+  description="Why PECO, PPL and other Pennsylvania electric bills keep rising, what the price to compare is, and what you can do now to lower or steady your bill."
+  breadcrumbs={[{ name: 'Why electric bills are rising', href: '/why-electric-bills-are-rising/' }]}
+  schema={[faqSchema]}
+  reviewed="2026-12-23"
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Your electric bill</div>
+      <h1>Why are electric bills going up in Pennsylvania?</h1>
+      <p class="lede">
+        Most of the increase is in the supply part of your bill, the cost of the electricity itself. Demand on the
+        regional grid is growing faster than new power plants are coming online, and that cost reaches every
+        utility in the state.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <h2>What's driving the increases</h2>
+      <p>
+        All of Pennsylvania is part of PJM, the grid operator for 13 states and Washington, D.C. Each year PJM runs an
+        auction to pay power plants to be available in future years. Those capacity prices jumped from about $29 per
+        megawatt-day to about $270 for the 2025-2026 delivery year, and the 2026-2027 year cleared at PJM's cap of
+        $329, according to a July 2026 brief from Pennsylvania's Independent Fiscal Office. Utilities pass those
+        costs into the supply price on your bill.
+      </p>
+      <p>
+        PECO's supply price rose again on December 1, 2026. The company said the average customer would see a total
+        monthly bill increase of about 5.36%, or $8.91, and pointed to demand outpacing supply, retiring power plants
+        and higher capacity costs. The Public Utility Commission has said rising PJM costs affect utilities across
+        the state, not only PECO.
+      </p>
+
+      <h2>Your utility's price to compare</h2>
+      <p>
+        The price to compare is what your utility charges for electricity supply, in cents per kilowatt-hour, if you
+        haven't chosen another supplier. These are the residential prices in effect from {ptcAsOf} through May 31, 2027:
+      </p>
+      <table class="ptc">
+        <thead><tr><th>Utility</th><th>Price to compare</th></tr></thead>
+        <tbody>
+          {utilities.map((u) => (
+            <tr><td><a href={`/utilities/${u.slug}/`}>{u.name}</a></td><td>{u.ptc.toFixed(2)}¢ per kWh</td></tr>
+          ))}
+        </tbody>
+      </table>
+      <p>Not sure which utility you have? <a href="/zip-lookup/">Look up your ZIP code</a>.</p>
+
+      <h2>What you can do now</h2>
+      <ul>
+        <li><strong>Compare suppliers</strong> on <a href="https://www.papowerswitch.com/" rel="noopener">PAPowerSwitch.com</a>, the Public Utility Commission's shopping site. Read our guide to <a href="/solar-supplier-plans-vs-community-solar/">"solar" supplier plans</a> first.</li>
+        <li><strong>Prefer a fixed rate</strong> if you want a steady price, and note when the contract ends. If you do nothing at the end, a fixed rate can turn into a variable one.</li>
+        <li><strong>Ask about budget billing</strong>, which spreads your yearly costs into even monthly payments.</li>
+        <li><strong>Check assistance programs.</strong> Pennsylvania's major electric utilities offer customer assistance programs for income-eligible households. Call the number on your bill.</li>
+      </ul>
+
+      <h2>Where community solar fits</h2>
+      <p>
+        In about 20 states and Washington, D.C., community solar lets renters and homeowners subscribe to a share of
+        a local solar project and get a credit on their utility bill, with nothing installed at home. Pennsylvania
+        doesn't have a program yet. A new legislative session starts January 5, 2027.
+        <a href="/why-community-solar/">See what other states have done</a>.
+      </p>
+
+      <h2>Common questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <div class="callout">
+        Want to hear when community solar becomes an option on your bill?
+        <a href="#notify">Join the list.</a> We never sell your information.
+      </div>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.phillyvoice.com/peco-electric-bills-increase-strained-regional-supply/" rel="noopener">PhillyVoice: Some PECO electric bills could increase on Dec. 1 (Nov. 23, 2026)</a></li>
+        <li><a href="https://northeasttimes.com/2026/11/25/peco-electric-supply-rate-rises-dec-1-philadelphia/" rel="noopener">Northeast Times: PECO customers face higher winter electric bills starting Dec. 1</a></li>
+        <li><a href="https://environmentenergyleader.com/stories/pennsylvania-electricity-prices-rise-12-on-wholesale-costs,135716" rel="noopener">Environment + Energy Leader: Pennsylvania electricity prices rise on wholesale costs (Independent Fiscal Office brief)</a></li>
+        <li><a href="https://www.puc.pa.gov/" rel="noopener">Pennsylvania Public Utility Commission: price to compare, effective Dec. 1, 2026</a></li>
+        <li><a href="https://www.papowerswitch.com/frequently-asked-questions/" rel="noopener">PAPowerSwitch: frequently asked questions</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <Signup />
+</Base>
+
+<style>
+  .sources { font-size: .95rem; }
+  .ptc { border-collapse: collapse; margin: 1em 0; }
+  .ptc th, .ptc td { text-align: left; padding: 6px 14px 6px 0; border-bottom: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>
