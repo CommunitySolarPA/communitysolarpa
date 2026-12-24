@@ -1,0 +1,111 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+
+const faqs = [
+  {
+    q: 'Is there still a federal solar tax credit for homeowners in 2026?',
+    a: 'Not for panels you buy. The 30% residential clean energy credit (Section 25D) ended for systems installed after December 31, 2025. A homeowner who buys panels in 2026 or later cannot claim it.',
+  },
+  {
+    q: 'Why do some solar companies still mention a 30% tax credit?',
+    a: 'Because the business credit (Section 48E) still exists for a while, and a company that owns panels on your roof through a lease or power purchase agreement can claim it. That credit goes to the company, not to you. Solar projects that started construction after July 4, 2026 have to be in service by December 31, 2027 to get it.',
+  },
+  {
+    q: 'Can a church, school or nonprofit still get the credit?',
+    a: 'Possibly. Tax-exempt organizations can receive the business credit as a direct payment, called elective pay, if the project meets the same deadlines. See our guide to solar for nonprofits and get tax advice before counting on it.',
+  },
+  {
+    q: 'Does the end of the tax credit affect community solar?',
+    a: 'Community solar projects are businesses, so they rely on the same business credit and face the same deadlines. Projects built after the credit ends will cost more to build. Pennsylvania does not have a community solar program yet.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Solar Tax Credit After 2025: What Pennsylvanians Should Know"
+  description="The 30% federal solar tax credit for homeowners ended after 2025. What still exists in 2026 and 2027, who gets it, and what to ask when a pitch mentions it."
+  breadcrumbs={[{ name: 'Solar tax credit after 2025', href: '/solar-tax-credit/' }]}
+  schema={[faqSchema]}
+  reviewed="2026-12-23"
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Know before you sign</div>
+      <h1>The solar tax credit after 2025</h1>
+      <p class="lede">
+        The 30% federal tax credit for homeowners who buy solar panels ended on December 31, 2025. A different
+        credit for businesses runs a little longer, and that's the one many 2026 sales pitches lean on. Here's who
+        gets what.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <h2>What ended</h2>
+      <p>
+        The residential clean energy credit (Section 25D) let homeowners take 30% of the cost of panels they bought
+        off their federal taxes. The One Big Beautiful Bill Act, signed July 4, 2025, ended it for systems installed
+        after December 31, 2025. There is no phase-down: for panels you buy and own in 2026, the federal credit is zero.
+      </p>
+
+      <h2>What still exists, and who gets it</h2>
+      <p>
+        The business credit (Section 48E) still covers solar for a limited time. Under the same law, a solar project
+        that began construction on or before July 4, 2026 keeps its eligibility. A project that began after that date
+        has to be placed in service by December 31, 2027.
+      </p>
+      <ul>
+        <li><strong>Leases and power purchase agreements.</strong> When a company owns the panels on your roof, the company can claim the business credit. You don't get it, though it may be reflected in your price.</li>
+        <li><strong>Nonprofits, churches, schools and local governments.</strong> They can take the business credit as a direct payment from the IRS, called elective pay. Read <a href="/solar-for-nonprofits/">solar for nonprofits and congregations</a>.</li>
+        <li><strong>Homeowners who buy panels outright.</strong> No federal credit after 2025.</li>
+      </ul>
+
+      <h2>What to ask when a pitch mentions a tax credit</h2>
+      <ul>
+        <li><strong>"Who claims the credit, you or me?"</strong> If you'd own the panels, the answer in 2026 should be no one. If the company would own them, it's the company.</li>
+        <li><strong>"Who owns the panels?"</strong> With a lease or power purchase agreement you pay the company for years, often 20 to 25, and the agreement can complicate selling your home.</li>
+        <li><strong>"When will the system be in service?"</strong> A company counting on the business credit needs projects that started after July 4, 2026 running by the end of 2027.</li>
+        <li><strong>"Can I have the whole contract to read?"</strong> Take it home. A fair offer will still be there tomorrow.</li>
+      </ul>
+      <p>
+        More warning signs are in our guide to <a href="/solar-offers-red-flags/">spotting a bad solar offer</a>.
+      </p>
+
+      <h2>Common questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <div class="callout">
+        Want to hear when Pennsylvania has a real community solar program, with no panels and no tax paperwork?
+        <a href="#notify">Join the list.</a> We never sell your information.
+      </div>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.whitecase.com/insight-alert/amendments-to-ira-tax-credits-congressional-budget-bill-july-6" rel="noopener">White &amp; Case: New law changes IRA tax credits (residential 25D ends after Dec. 31, 2025)</a></li>
+        <li><a href="https://seia.org/wp-content/uploads/2025/07/OBBB-fact-sheet_july-2025.pdf" rel="noopener">SEIA: One Big Beautiful Bill fact sheet (48E deadlines)</a></li>
+        <li><a href="https://www.eitc.irs.gov/pub/irs-drop/n-25-42.pdf" rel="noopener">IRS Notice 2025-42: beginning of construction for wind and solar</a></li>
+        <li><a href="https://solar1.org/blog/2025/08/19/the-impact-of-hr1-the-presidents-big-bill-on-rooftop-and-community-solar/" rel="noopener">Solar One: impact of the new law on rooftop and community solar (elective pay for nonprofits)</a></li>
+      </ul>
+      <p class="updated">This page is general information, not tax or legal advice.</p>
+    </div>
+  </section>
+
+  <Signup />
+</Base>
+
+<style>
+  .sources { font-size: .95rem; }
+  details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>

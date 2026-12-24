@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+
+const rows = [
+  ['What you buy', 'A supply contract for your electricity, often backed by renewable energy credits', 'A share of a specific local solar project'],
+  ['Where the solar is', 'Can be anywhere, often out of state', 'In your utility\'s area'],
+  ['Does it add new solar?', 'Not necessarily. Many plans buy credits from projects that already exist', 'Yes. Subscribers help pay for a project being built'],
+  ['How you save', 'Only if the supplier\'s price beats your price to compare', 'A bill credit for your share, with a subscription that costs less than the credit'],
+  ['What stays the same', 'Your utility still delivers your power and handles outages', 'Your utility still delivers your power and handles outages'],
+  ['Available in Pennsylvania?', 'Yes, through PAPowerSwitch.com', 'Not yet. Pennsylvania has no program'],
+];
+
+const faqs = [
+  {
+    q: 'Is a "100% solar" supplier plan the same as community solar?',
+    a: 'No. A supplier plan changes who sells you electricity, and its renewable claim usually comes from renewable energy credits that can come from projects anywhere. Community solar gives you a credit on your bill for a share of a local project. Pennsylvania has supplier plans today but no community solar program yet.',
+  },
+  {
+    q: 'Do I get different electricity with a solar supplier plan?',
+    a: 'No. The power that reaches your home comes from the same grid either way, and your utility still delivers it. What changes is who you pay for the supply and what that supplier buys on your behalf.',
+  },
+  {
+    q: 'Can I have a supplier plan and community solar at the same time?',
+    a: 'In states with community solar, usually yes. The community solar credit is added to your bill on top of whatever supply you have, from your utility or a supplier. How that works in Pennsylvania will depend on the law the state passes.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Solar Supplier Plans vs Community Solar in Pennsylvania"
+  description="A 'solar' electricity supplier plan is not community solar. How the two differ, what renewable energy credits are, and what to check before you switch suppliers."
+  breadcrumbs={[{ name: 'Supplier plans vs community solar', href: '/solar-supplier-plans-vs-community-solar/' }]}
+  schema={[faqSchema]}
+  reviewed="2026-12-23"
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Compare before you switch</div>
+      <h1>"Solar" supplier plans vs community solar</h1>
+      <p class="lede">
+        You can buy a "100% solar" or "green" electricity plan in Pennsylvania today. It isn't community solar.
+        Both leave your utility delivering your power, but they work differently and save money in different ways.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <h2>The short version</h2>
+      <table class="cmp">
+        <thead><tr><th></th><th>Supplier "solar" plan</th><th>Community solar</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (<tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>))}
+        </tbody>
+      </table>
+
+      <h2>How supplier plans work</h2>
+      <p>
+        In most of Pennsylvania you can choose who supplies your electricity, while your utility keeps delivering it.
+        Some suppliers sell renewable plans. A plan can call itself solar or green by buying renewable energy
+        credits, which certify that a set amount of clean power was made somewhere. The electrons reaching your home
+        are the same either way.
+      </p>
+      <p>Before you switch, the Public Utility Commission suggests checking:</p>
+      <ul>
+        <li><strong>The price against your price to compare.</strong> <a href="/zip-lookup/">Find your utility's</a>, or read <a href="/why-electric-bills-are-rising/">why bills are rising</a>.</li>
+        <li><strong>Fixed or variable.</strong> If variable, is there a limit on how high it can go?</li>
+        <li><strong>Cancellation fees</strong>, and how to avoid them.</li>
+        <li><strong>What happens when the contract ends.</strong> If you don't act on the renewal notice, a fixed rate can change to a variable one.</li>
+      </ul>
+      <p>
+        Compare offers, including renewable ones, on <a href="https://www.papowerswitch.com/" rel="noopener">PAPowerSwitch.com</a>,
+        the state's official shopping site.
+      </p>
+
+      <h2>How community solar works</h2>
+      <p>
+        With community solar, you subscribe to part of a solar project in your utility's area. Your share of what it
+        produces shows up as a credit on your utility bill, and you pay the project less for the subscription than
+        the credit is worth. Nothing goes on your roof, so renters can join. It works alongside whatever supply you
+        have. <a href="/what-is-community-solar/">Read how it works</a>.
+      </p>
+      <p>
+        Pennsylvania doesn't have a community solar program yet. Anyone selling "community solar" here today is selling
+        something else. See <a href="/solar-offers-red-flags/">how to spot a bad solar offer</a>.
+      </p>
+
+      <h2>Common questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <div class="callout">
+        Want to know when real community solar comes to your utility?
+        <a href="#notify">Join the list.</a> We never sell your information.
+      </div>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.papowerswitch.com/understanding-energy/about-rates-terms/understanding-contracts/" rel="noopener">PAPowerSwitch: understanding contracts</a></li>
+        <li><a href="https://www.papowerswitch.com/frequently-asked-questions/" rel="noopener">PAPowerSwitch: frequently asked questions</a></li>
+        <li><a href="https://www.puc.pa.gov/media/3273/24_take-charge-of-your-electric-bill.pdf" rel="noopener">Pennsylvania PUC: Take charge of your electric bill</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <Signup />
+</Base>
+
+<style>
+  .sources { font-size: .95rem; }
+  .cmp { border-collapse: collapse; margin: 1em 0; width: 100%; font-size: .95rem; }
+  .cmp th, .cmp td { text-align: left; vertical-align: top; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>

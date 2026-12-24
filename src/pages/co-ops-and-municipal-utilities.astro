@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+
+const boroughs = ['Chambersburg', 'Ellwood City', 'Ephrata', 'Grove City', 'Hatfield', 'Kutztown', 'Lansdale', 'Lehighton', 'Middletown', 'Perkasie', 'Quakertown', 'Schuylkill Haven', 'Weatherly', 'Zelienople'];
+
+const faqs = [
+  {
+    q: 'Can I choose my electricity supplier if I get power from a co-op or a borough?',
+    a: 'Generally no. Pennsylvania\'s electric shopping rules apply to the utilities the Public Utility Commission regulates. Co-op members and borough electric customers buy their power through the co-op or the borough, which arranges its own supply.',
+  },
+  {
+    q: 'Is Citizens\' Electric in Lewisburg a co-op?',
+    a: 'No. Citizens\' Electric Company of Lewisburg is a small investor-owned utility regulated by the Public Utility Commission. It serves nearly 7,200 customers in Lewisburg and nearby communities in Union and Northumberland counties. Wellsboro Electric, in Tioga County, is an affiliated utility of the same kind.',
+  },
+  {
+    q: 'Would community solar be available to co-op or borough customers?',
+    a: 'It would depend on how a Pennsylvania law is written. In many states, community solar programs start with the large regulated utilities, and co-ops and town-run utilities decide on their own whether to offer a program.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Electric Co-ops & Borough Utilities in PA: Solar Options"
+  description="Pennsylvania's rural electric co-ops, borough-owned utilities and small utilities like Citizens' Electric: how they differ from PECO or PPL, and what it means for solar."
+  breadcrumbs={[{ name: 'Co-ops and borough utilities', href: '/co-ops-and-municipal-utilities/' }]}
+  schema={[faqSchema]}
+  reviewed="2026-12-23"
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Not served by a big utility?</div>
+      <h1>Electric co-ops and borough utilities in Pennsylvania</h1>
+      <p class="lede">
+        Most Pennsylvanians get power from one of seven large utilities. Hundreds of thousands don't: they're members
+        of a rural electric cooperative, customers of a borough that runs its own electric system, or served by a
+        small regulated utility. Here's how those work and what it means for solar.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <h2>Rural electric cooperatives</h2>
+      <p>
+        Electric co-ops are owned by the members they serve. The Pennsylvania Rural Electric Association represents
+        14 co-ops in Pennsylvania and New Jersey that supply more than 238,000 rural households, businesses and
+        industries. Allegheny Electric Cooperative, also based in Harrisburg, supplies their wholesale power.
+        <a href="https://prea.com/" rel="noopener">Find your local co-op on PREA's site</a>.
+      </p>
+
+      <h2>Borough-owned electric systems</h2>
+      <p>
+        About 35 Pennsylvania boroughs run their own electric systems. They are members of the Pennsylvania Municipal
+        Electric Association. Some of them:
+      </p>
+      <p class="towns">{boroughs.join(' · ')}</p>
+      <p>
+        If your electric bill comes from your borough, local officials set the rates, and questions about solar or
+        connecting panels go to the borough's electric department.
+      </p>
+
+      <h2>Small regulated utilities</h2>
+      <p>
+        A few small companies are regulated by the Public Utility Commission like the big seven, with their own price
+        to compare: Citizens' Electric in the Lewisburg area, Wellsboro Electric in Tioga County, UGI Electric in parts
+        of Luzerne and Wyoming counties, and Pike County Light &amp; Power around Milford.
+      </p>
+
+      <h2>What this means for solar</h2>
+      <ul>
+        <li><strong>Rooftop solar:</strong> ask your co-op or borough about its rules and credits for customer-owned panels before you sign anything. They set their own.</li>
+        <li><strong>Supplier "solar" plans:</strong> generally not available to co-op or borough customers, who buy power through the co-op or borough.</li>
+        <li><strong>Community solar:</strong> Pennsylvania has no program yet. Whether a future one reaches co-op and borough customers depends on how the law is written.</li>
+      </ul>
+      <p>Served by one of the seven large utilities? See the <a href="/utilities/">utility guides</a>.</p>
+
+      <h2>Common questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <div class="callout">
+        Want to hear when community solar comes to Pennsylvania?
+        <a href="#notify">Join the list.</a> We never sell your information.
+      </div>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.prea.com/about-us" rel="noopener">Pennsylvania Rural Electric Association: about us</a></li>
+        <li><a href="https://prea.com/allegheny-electric-cooperative-inc" rel="noopener">PREA: Allegheny Electric Cooperative</a></li>
+        <li><a href="https://www.publicpower.org/node/8545" rel="noopener">American Public Power Association: Pennsylvania members</a></li>
+        <li><a href="https://www.unionprogress.com/2023/06/18/two-of-the-regions-boroughs-operate-their-own-public-electric-systems/" rel="noopener">Union Progress: boroughs that run their own electric systems (35 in Pennsylvania)</a></li>
+        <li><a href="https://www.puc.pa.gov/press-release/2026/puc-approves-rate-case-settlements-with-wellsboro-electric-valley-energy-and-citizens-electric-company-of-lewisburg-1-15-26" rel="noopener">Pennsylvania PUC: rate case settlements for Wellsboro Electric and Citizens' Electric (Jan. 2026)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <Signup />
+</Base>
+
+<style>
+  .sources { font-size: .95rem; }
+  .towns { color: var(--ink-2, inherit); }
+  details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>

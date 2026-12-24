@@ -20,6 +20,18 @@ const faqs = [
     q: 'Should I sign a solar option agreement?',
     a: 'Only after an attorney has reviewed it. An option gives the developer, not the landowner, the right to go ahead with a lease, usually within 2 to 5 years, and signing it usually means agreeing to the lease terms attached to it. Many options are never built.',
   },
+  {
+    q: 'How much do solar farms pay per acre in Pennsylvania?',
+    a: 'It varies widely. Penn State Extension found typical lease rates of $1,000 to $1,200 per acre per year in October 2021, with a range of about $800 to $2,000, and a 2023 landowner guidebook put typical payments at $800 to $1,500. Distance to power lines, the land itself and how many acres are used all matter.',
+  },
+  {
+    q: 'What zoning is needed for a solar farm in Pennsylvania?',
+    a: 'Whatever your municipality\'s zoning ordinance says. Most ordinances that address large solar treat it as a conditional use, decided by the township supervisors or borough council after a public hearing. Some allow it as a special exception, decided by the zoning hearing board. Check your township\'s ordinance first.',
+  },
+  {
+    q: 'What happens to Clean and Green if I lease land for solar?',
+    a: 'A solar farm cannot sit on land enrolled in Clean and Green, so the parcel has to come out of the program. Penn State Extension says that triggers rollback taxes worth up to seven years of the tax savings, usually paid by the developer if the lease says so, and the whole parcel has to be removed even if only part is used.',
+  },
 ];
 
 const faqSchema = {
@@ -28,11 +40,11 @@ const faqSchema = {
 };
 ---
 <Base
-  title="Solar Farms in PA: Zoning, Public Notices & Land Leases"
+  title="Solar Farms in PA: Lease Rates, Zoning & Public Notices"
   description="How solar farms get approved in Pennsylvania, what a special use or public notice means, and what landowners should know before signing a solar lease."
   breadcrumbs={[{ name: 'Solar farms and your land', href: '/solar-farms-and-your-land/' }]}
   schema={[faqSchema]}
-  reviewed="2026-12-02"
+  reviewed="2026-12-23"
 >
   <div class="hero">
     <div class="wrap">
@@ -103,6 +115,20 @@ const faqSchema = {
       </ul>
       <p>Have an attorney who knows solar leases review any agreement before you sign.</p>
 
+      <h2>What solar leases pay</h2>
+      <p>
+        Offers vary widely across the state. Penn State Extension found lease rates were typically $1,000 to $1,200
+        per acre per year in October 2021, ranging from about $800 to $2,000. A 2023 guidebook from the Pennsylvania
+        Solar Center and Fair Shake Environmental Legal Services put typical payments at $800 to $1,500 per acre per
+        year for 25 to 30 years. Closeness to power lines and substations, how flat and open the land is, and how many
+        acres the project actually uses all affect the offer.
+      </p>
+      <ul>
+        <li><strong>Count the acres that will be paid.</strong> A developer may lease a whole farm and build on part of it. Pennsylvania Realtors warn that a per-acre rate can apply to far fewer acres than you expect, so negotiate a minimum.</li>
+        <li><strong>Look for an escalator</strong>, a yearly increase over the life of the lease.</li>
+        <li><strong>Clean and Green land:</strong> converting enrolled land triggers rollback taxes. Penn State Extension says they're worth up to seven years of the tax savings and are usually paid by the developer when the lease says so.</li>
+      </ul>
+
       <h2>Where community solar fits</h2>
       <p>
         Community solar projects are much smaller than the utility-scale farms behind most lease offers. Under HB 504
@@ -130,6 +156,10 @@ const faqSchema = {
 
       <h2>Sources</h2>
       <ul class="sources">
+        <li><a href="https://extension.psu.edu/localized-economic-impacts-of-grid-scale-solar-development" rel="noopener">Penn State Extension: Localized economic impacts of grid-scale solar development (lease rates)</a></li>
+        <li><a href="https://www.solarpowerworldonline.com/2023/11/pennsylvania-landowners-interested-in-hosting-solar-can-use-new-guidebook-for-faqs/" rel="noopener">Solar Power World: Pennsylvania landowner guidebook from the Pennsylvania Solar Center and Fair Shake</a></li>
+        <li><a href="https://parealtors.org/solar-leases-landowners-beware" rel="noopener">Pennsylvania Association of Realtors: Solar leases, landowners beware</a></li>
+        <li><a href="https://extension.psu.edu/tax-implications-of-land-conversions-for-grid-scale-solar-development" rel="noopener">Penn State Extension: Tax implications of land conversions for grid-scale solar (Clean and Green)</a></li>
         <li><a href="https://extension.psu.edu/ordinance-considerations-for-grid-scale-solar-development" rel="noopener">Penn State Extension: Ordinance considerations for grid-scale solar development</a></li>
         <li><a href="https://celp.psu.edu/solarordinance/" rel="noopener">Penn State Center for Energy Law and Policy: Pennsylvania solar ordinance provisions</a></li>
         <li><a href="https://www.pacourts.us/assets/opinions/Commonwealth/out/76CD25_1-15-26.pdf" rel="noopener">Commonwealth Court: West Lampeter Solar 1, LLC v. West Lampeter Township ZHB, No. 76 C.D. 2025 (Jan. 15, 2026)</a></li>
