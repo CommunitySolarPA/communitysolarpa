@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import Signup from '../components/Signup.astro';
+
+const faqs = [
+  {
+    q: 'Is plug-in solar legal in Pennsylvania?',
+    a: 'Pennsylvania has no law setting rules for it. Without one, panels that send power into your home\'s wiring fall under your utility\'s rules for connecting generation to the grid. Ask your utility before you plug anything in.',
+  },
+  {
+    q: 'What is balcony solar?',
+    a: 'Another name for plug-in solar: one or two small panels, often hung on a balcony railing or set in a yard, connected through a microinverter to a standard wall outlet. The power they make is used in your home first.',
+  },
+  {
+    q: 'Which states allow plug-in solar?',
+    a: 'Utah was the first, in 2025, and New Jersey signed its Garden State Balcony Solar Act in September 2026. Several other states have passed or are considering similar laws.',
+  },
+  {
+    q: 'Is plug-in solar safe?',
+    a: 'Safety depends on the equipment. Utilities worry about panels sending power onto lines during an outage, which could endanger repair crews. Look for equipment certified to UL 3700, a new safety standard for plug-in systems; the first microinverter to meet it was announced in July 2026.',
+  },
+];
+
+const faqSchema = {
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base
+  title="Plug-In (Balcony) Solar in Pennsylvania: Is It Allowed?"
+  description="Plug-in or balcony solar lets renters plug small panels into a wall outlet. Where Pennsylvania stands, what other states have done, and safety questions to ask."
+  breadcrumbs={[{ name: 'Plug-in solar', href: '/plug-in-solar-pennsylvania/' }]}
+  schema={[faqSchema]}
+  reviewed="2026-12-23"
+>
+  <div class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Solar for renters</div>
+      <h1>Plug-in (balcony) solar in Pennsylvania</h1>
+      <p class="lede">
+        Plug-in solar is a small panel kit you connect to a regular outlet, no roof or installer needed. It's
+        spreading fast in other states. Pennsylvania doesn't have rules for it yet, and lawmakers have tried to
+        write some.
+      </p>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap prose">
+      <h2>What plug-in solar is</h2>
+      <p>
+        A plug-in system is one or two panels with a microinverter that plugs into a standard 120-volt outlet. The
+        power it makes is used in your home first, which trims what you buy from the grid. It won't erase your bill,
+        and it isn't backup power.
+      </p>
+
+      <h2>Where Pennsylvania stands</h2>
+      <p>
+        Pennsylvania has no law for plug-in solar. In the 2025-2026 session, House Bill 1971 would have allowed
+        systems up to 1.2 kilowatts without the interconnection agreement a rooftop system needs. It had
+        sponsors from both parties but stayed in the House Energy Committee, and bills that don't pass expire when a
+        session ends. Its Democratic sponsors said they'd keep bringing it back. The new session starts January 5, 2027.
+      </p>
+      <p>
+        Until there's a law, panels that feed your home's wiring fall under your utility's rules for connecting
+        generation. Ask your utility before plugging anything in.
+      </p>
+
+      <h2>What other states have done</h2>
+      <ul>
+        <li><strong>Utah</strong> became the first state to legalize plug-in solar, in 2025.</li>
+        <li><strong>New Jersey</strong>'s governor signed the Garden State Balcony Solar Act on September 1, 2026.</li>
+        <li>More than a dozen other states have considered bills, and a federal bill was introduced in October 2026.</li>
+      </ul>
+
+      <h2>Safety questions to ask</h2>
+      <ul>
+        <li><strong>Is the equipment certified?</strong> UL 3700 is the new safety standard for plug-in equipment.</li>
+        <li><strong>Does it shut off in an outage?</strong> Utilities, including Duquesne Light, have raised concerns about power flowing onto lines that repair crews think are dead.</li>
+        <li><strong>Is your outlet and circuit right for it?</strong> Ask an electrician if you're unsure.</li>
+      </ul>
+
+      <h2>Another option for renters: community solar</h2>
+      <p>
+        Community solar lets renters subscribe to a share of a local solar project and get a credit on their utility
+        bill, with nothing installed at home. Pennsylvania doesn't have a program yet either.
+        <a href="/what-is-community-solar/">Read how it works</a>.
+      </p>
+
+      <h2>Common questions</h2>
+      {faqs.map((f) => (
+        <details>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+
+      <div class="callout">
+        Want to hear when Pennsylvania lawmakers take up solar for renters?
+        <a href="#notify">Join the list.</a> We never sell your information.
+      </div>
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li><a href="https://www.alleghenyfront.org/pennsylvania-legislation-balcony-solar-plugin/" rel="noopener">The Allegheny Front: Pennsylvania lawmakers consider balcony solar (June 2026)</a></li>
+        <li><a href="https://thephiladelphiacitizen.org/ideas-we-should-steal-plug-in-solar/" rel="noopener">The Philadelphia Citizen: Ideas we should steal, plug-in solar (October 2026)</a></li>
+        <li><a href="https://njbiz.com/nj-balcony-solar-act-plug-in-panels/" rel="noopener">NJBIZ: NJ Balcony Solar Act allows plug-in solar panels (September 2026)</a></li>
+        <li><a href="https://www.sierraclub.org/new-jersey/blog/2026/09/generate-solar-electricity-your-balcony" rel="noopener">Sierra Club New Jersey: Generate solar electricity on your balcony (UL 3700)</a></li>
+        <li><a href="https://www.solar.com/learn/socket-full-of-sunshine-act-what-the-new-federal-plug-in-solar-bill-would-do/" rel="noopener">Solar.com: the Socket Full of Sunshine Act (federal bill, October 2026)</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <Signup />
+</Base>
+
+<style>
+  .sources { font-size: .95rem; }
+  details { border-bottom: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 700; }
+</style>
